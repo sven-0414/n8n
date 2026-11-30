@@ -1,0 +1,1248 @@
+1
+00:00:02,530 --> 00:00:12,600
+ Yes, it's machine learning. Basically, to sum it up a little bit, it's basically teaching computers with examples instead of rules.
+
+2
+00:00:15,330 --> 00:00:19,690
+ As always, well, this week we're going to focus on that, machine learning and deep learning.
+
+3
+00:00:21,660 --> 00:00:25,340
+ So this morning is only some theory, so no code alongs here.
+
+4
+00:00:26,630 --> 00:00:36,650
+ We don't need any laptops open, or I guess you need it to hear me talk, listen.
+
+5
+00:00:36,650 --> 00:00:41,030
+ We can, of course, ask questions and we can discuss.
+
+6
+00:00:44,000 --> 00:00:50,500
+ And after lunch, or maybe before lunch, or after this lecture, I'm going to give you a lab as well.
+
+7
+00:00:55,160 --> 00:01:04,220
+ Okay, so this week is about machine learning, as you heard.
+
+8
+00:01:05,130 --> 00:01:08,480
+ Basically, how computers learn from data.
+
+9
+00:01:09,600 --> 00:01:17,600
+ It's the part of the course where we go from storing and moving data, which you're kind of done with SQL and MongoDB and NoSQL.
+
+10
+00:01:20,330 --> 00:01:23,200
+ Basically, using data to make predictions.
+
+11
+00:01:35,010 --> 00:01:38,040
+ AI, machine learning and deep learning.
+
+12
+00:01:38,210 --> 00:01:43,790
+ Well, these three words, people often mix up all the time.
+
+13
+00:01:43,790 --> 00:01:53,120
+ So if you think of them as boxes inside boxes, artificial intelligence is the biggest box.
+
+14
+00:01:54,060 --> 00:02:00,120
+ So any computer program that does something looks smart, basically.
+
+15
+00:02:00,830 --> 00:02:07,510
+ I mean, an old chess program from the 1990s is maybe we can call that AI as well.
+
+16
+00:02:07,970 --> 00:02:09,380
+ Even though a human wrote all its rules.
+
+17
+00:02:09,380 --> 00:02:10,980
+ Even though a human wrote all its rules.
+
+18
+00:02:10,980 --> 00:02:15,460
+ Machine learning is a part of AI.
+
+19
+00:02:15,560 --> 00:02:20,020
+ So the difference, basically, nobody writes the rules.
+
+20
+00:02:20,700 --> 00:02:23,980
+ The program learns them from examples.
+
+21
+00:02:25,220 --> 00:02:35,780
+ So for example, if you take a spam filter, it has seen millions of emails marked as spam or not spam.
+
+22
+00:02:35,840 --> 00:02:43,270
+ And basically, after a while, it had learned what a spam look looks like.
+
+23
+00:02:43,270 --> 00:02:52,110
+ Deep learning is part of the machine learning that uses big neural networks with many, many layers.
+
+24
+00:02:52,110 --> 00:03:01,590
+ And that's what's behind, for example, face recognition, translation, chat GPT.
+
+25
+00:03:03,100 --> 00:03:06,960
+ We will look at neural networks maybe later this week.
+
+26
+00:03:09,240 --> 00:03:23,700
+ So, all deep learning and machine learning is machine learning and all machine learning is AI, you can say.
+
+27
+00:03:24,770 --> 00:03:26,090
+ But not the other way around.
+
+28
+00:03:28,310 --> 00:03:30,330
+ So if I ask a question here.
+
+29
+00:03:31,190 --> 00:03:32,610
+ Is a calculator AI?
+
+30
+00:03:34,010 --> 00:03:34,550
+ No.
+
+31
+00:03:37,840 --> 00:03:41,550
+ A calculator just follows fixed rules of math.
+
+32
+00:03:42,610 --> 00:03:45,780
+ A self-driving car, on the other hand, yes, that is.
+
+33
+00:03:47,510 --> 00:03:53,730
+ Most of the time, it uses machine learning or deep learning to see the road, for example.
+
+34
+00:03:58,150 --> 00:03:58,990
+ Rules of learning.
+
+35
+00:03:59,150 --> 00:04:04,450
+ I mean, in normal programming, the way you worked so far, you write rules.
+
+36
+00:04:05,170 --> 00:04:13,350
+ So if the price is over 1,000, give free shipping, for example.
+
+37
+00:04:14,250 --> 00:04:18,490
+ The computer takes your rules and some data and gives maybe an answer.
+
+38
+00:04:20,090 --> 00:04:23,820
+ Machine learning, on the other hand, flips it a little bit.
+
+39
+00:04:23,820 --> 00:04:35,090
+ You give the computer data and the answers, a lot of examples, and it figures out, basically, the rules itself.
+
+40
+00:04:36,310 --> 00:04:39,690
+ So the result, the learned rules, is called a model.
+
+41
+00:04:40,860 --> 00:04:41,120
+ Why?
+
+42
+00:04:41,340 --> 00:04:47,830
+ Because some rules are most, I mean, some rules are almost impossible to write by hand.
+
+43
+00:04:49,420 --> 00:05:00,000
+ For example, try to write the rules for this picture shows a cat.
+
+44
+00:05:00,770 --> 00:05:02,500
+ Maybe it has pointy ears.
+
+45
+00:05:02,500 --> 00:05:02,600
+ Maybe it has pointy ears.
+
+46
+00:05:02,600 --> 00:05:02,700
+ Maybe it has pointy ears.
+
+47
+00:05:02,600 --> 00:05:02,700
+ Maybe it has pointy ears.
+
+48
+00:05:02,600 --> 00:05:02,700
+ Maybe it has pointy ears.
+
+49
+00:05:02,600 --> 00:05:08,090
+ Same dog have those, I mean, some dog have those as well.
+
+50
+00:05:09,280 --> 00:05:10,820
+ Whiskers, maybe it has whiskers.
+
+51
+00:05:11,740 --> 00:05:13,620
+ But so do seals as well.
+
+52
+00:05:14,490 --> 00:05:22,180
+ So it's much easier to show the computer 10,000 pictures of a cat and 10,000 of a dog and let it learn.
+
+53
+00:05:23,430 --> 00:05:26,850
+ It's the same thing with the spam or no spam example.
+
+54
+00:05:27,660 --> 00:05:30,640
+ Spammers change their tricks every week.
+
+55
+00:05:31,730 --> 00:05:36,480
+ A spam filter that learns from new examples keeps up.
+
+56
+00:05:37,670 --> 00:05:44,030
+ Basically, a list of rules someone wrote last year doesn't.
+
+57
+00:05:51,270 --> 00:06:00,190
+ Machine learning isn't science fiction, as many of you probably have seen.
+
+58
+00:06:00,780 --> 00:06:03,390
+ You've seen it many times a day.
+
+59
+00:06:04,850 --> 00:06:07,920
+ For example, Spotify guesses what song you like.
+
+60
+00:06:09,280 --> 00:06:14,280
+ Your email guesses if a message is a spam or not.
+
+61
+00:06:15,240 --> 00:06:21,810
+ Your bank, for example, checks every card payment and tries to guess if it's a fraud.
+
+62
+00:06:22,440 --> 00:06:25,470
+ In a fraction of a second, this happens.
+
+63
+00:06:25,470 --> 00:06:31,970
+ Google Maps, for example, predicts how long your trip will take from traffic data.
+
+64
+00:06:33,260 --> 00:06:39,350
+ Your phone recognizes your face and guesses the next word you will type, for example.
+
+65
+00:06:40,610 --> 00:06:46,550
+ And chatbots like ChatGPT or Cloud or whatever, perplexity, whatever you guys are using.
+
+66
+00:06:47,350 --> 00:06:52,700
+ At the core, they are models that have learned to predict the next word in text.
+
+67
+00:06:54,350 --> 00:06:57,910
+ And, of course, it's trained on enormous amounts of text.
+
+68
+00:06:58,400 --> 00:06:59,920
+ And that's deep learning.
+
+69
+00:07:03,010 --> 00:07:08,070
+ If you notice that every row is a prediction, and that's the key word for this week.
+
+70
+00:07:09,130 --> 00:07:13,360
+ A machine learning model makes predictions from data.
+
+71
+00:07:26,410 --> 00:07:33,950
+ If you look at, yeah, this looks pretty, yeah, could be a better picture, but it doesn't matter.
+
+72
+00:07:35,390 --> 00:07:40,820
+ If you look at the small table here, we have apartments.
+
+73
+00:07:41,160 --> 00:07:43,640
+ So each row is one example, one apartment.
+
+74
+00:07:44,060 --> 00:07:48,930
+ Some people say sample or observation.
+
+75
+00:07:49,050 --> 00:07:52,060
+ It basically means the same thing.
+
+76
+00:07:52,950 --> 00:07:59,090
+ The column we use to make the predictions are called features.
+
+77
+00:07:59,770 --> 00:08:02,920
+ Area, district, balcony, whatever.
+
+78
+00:08:03,900 --> 00:08:08,790
+ And in code, we call them X with a capital X because it's a table.
+
+79
+00:08:09,880 --> 00:08:14,240
+ And the column we want to predict is the label or maybe or the target.
+
+80
+00:08:15,350 --> 00:08:18,450
+ And here it's the price.
+
+81
+00:08:19,130 --> 00:08:21,670
+ In the code, it's called Y, a small Y.
+
+82
+00:08:23,300 --> 00:08:25,600
+ Sorry, because it's a single column.
+
+83
+00:08:26,790 --> 00:08:34,260
+ So the whole idea of machine learning in one sentence is learn the connection between X and Y from old examples.
+
+84
+00:08:34,260 --> 00:08:40,040
+ So we can predict Y for the new examples where we only know X.
+
+85
+00:08:40,040 --> 00:08:44,420
+ So a new apartment comes on the market.
+
+86
+00:08:44,420 --> 00:08:50,240
+ We know its area, district, balcony, and the model guesses the price.
+
+87
+00:08:55,710 --> 00:08:56,690
+ Supervised learning.
+
+88
+00:08:58,710 --> 00:09:01,610
+ The most common kind of machine learning is supervised learning.
+
+89
+00:09:02,080 --> 00:09:07,450
+ I mean, supervised means every example in the data comes with the right answer.
+
+90
+00:09:07,930 --> 00:09:11,630
+ So every apartment has its real price.
+
+91
+00:09:11,630 --> 00:09:18,210
+ So every old email is marked as spam or not spam, for example.
+
+92
+00:09:18,210 --> 00:09:27,310
+ The model learns from these answers, a bit like a supervisor checking its homework.
+
+93
+00:09:28,070 --> 00:09:33,640
+ And then it can predict answers from new examples.
+
+94
+00:09:34,080 --> 00:09:40,150
+ So think of a student practicing with old exams that have the answers at the back.
+
+95
+00:09:41,580 --> 00:09:45,460
+ They try, they check the answer, they adjust, they try again.
+
+96
+00:09:46,040 --> 00:09:50,500
+ After many exams, they can answer new questions they've never seen.
+
+97
+00:09:51,080 --> 00:09:54,160
+ And that's basically what supervised learning is.
+
+98
+00:09:54,160 --> 00:10:07,590
+ So most of what companies use machine learning for, when they use machine learning, most of the time it's supervised.
+
+99
+00:10:08,500 --> 00:10:15,560
+ So it's examples like prices, demand, fraud, diagnosis, and so on and so on.
+
+100
+00:10:18,990 --> 00:10:24,690
+ So if I ask an open question here to the class.
+
+101
+00:10:25,310 --> 00:10:29,590
+ So where do the answers in the training data come from?
+
+102
+00:10:35,070 --> 00:10:37,450
+ Anyone wants to answer that question?
+
+103
+00:10:37,450 --> 00:11:03,140
+ Where do the answers in the training data?
+
+104
+00:11:03,550 --> 00:11:04,450
+ From humans.
+
+105
+00:11:05,130 --> 00:11:06,570
+ From humans, yeah.
+
+106
+00:11:09,330 --> 00:11:10,110
+ So basically...
+
+107
+00:11:10,110 --> 00:11:12,940
+ People label it by hand, like annotations.
+
+108
+00:11:14,320 --> 00:11:15,430
+ Yeah, exactly.
+
+109
+00:11:16,620 --> 00:11:19,110
+ People labeling the data by hand.
+
+110
+00:11:19,780 --> 00:11:22,410
+ So basically, the short answer is from history.
+
+111
+00:11:24,750 --> 00:11:28,130
+ And labeling by hand is often pretty expensive, if you ask me.
+
+112
+00:11:32,410 --> 00:11:33,930
+ Regression or classification?
+
+113
+00:11:34,350 --> 00:11:38,170
+ I mean, supervised learning answers two kinds of questions.
+
+114
+00:11:38,800 --> 00:11:40,140
+ The first one is regression.
+
+115
+00:11:40,140 --> 00:11:42,430
+ The answer is a number.
+
+116
+00:11:42,730 --> 00:11:45,210
+ How much will this apartment cost?
+
+117
+00:11:45,690 --> 00:11:49,290
+ How many minutes until the bus arrives, for example?
+
+118
+00:11:49,790 --> 00:11:52,690
+ How much will we sell next month?
+
+119
+00:11:53,530 --> 00:11:55,880
+ So basically, any number on a scale.
+
+120
+00:11:56,380 --> 00:11:56,940
+ Classification?
+
+121
+00:11:59,070 --> 00:12:00,450
+ That answers the category.
+
+122
+00:12:00,830 --> 00:12:02,350
+ So spam or not spam?
+
+123
+00:12:03,770 --> 00:12:10,640
+ Or, for example, which digit from 0 to 9 is in a picture, for example?
+
+124
+00:12:12,820 --> 00:12:14,840
+ Will this customer leave?
+
+125
+00:12:15,120 --> 00:12:15,820
+ Yes or no?
+
+126
+00:12:16,360 --> 00:12:20,590
+ So it's a fixed set of possible answers.
+
+127
+00:12:20,590 --> 00:12:29,670
+ A trick to tell them apart is can the answer be 3.7?
+
+128
+00:12:29,670 --> 00:12:33,540
+ If yes, if the answer is yes, regression.
+
+129
+00:12:34,200 --> 00:12:42,460
+ If the answer is one of a list of options, then we will call it classification.
+
+130
+00:12:42,460 --> 00:12:45,670
+ But be careful.
+
+131
+00:12:45,670 --> 00:12:52,560
+ The name logistic regression, which we will maybe talk about tomorrow, is actually a classification method.
+
+132
+00:12:53,630 --> 00:12:58,920
+ It's bad naming, if you ask me, but I think it's too late to change it.
+
+133
+00:12:58,920 --> 00:13:32,890
+ So for example, if you ask me, I think it's too late to ask me, I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, and I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask you, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me.
+
+134
+00:13:32,890 --> 00:13:41,810
+ all its customers and the model finds, for example, maybe three groups: those who
+
+135
+00:13:41,810 --> 00:13:49,990
+ buy often but cheap, those who buy rarely but expensive and those who barely buy
+
+136
+00:13:49,990 --> 00:14:05,890
+ at all. Nobody told the model those groups exist. Another use is anomaly detection.
+
+137
+00:14:05,890 --> 00:14:15,480
+ It's called anomaly detection. That's how we say it. Basically, finding examples that don't look
+
+138
+00:14:15,480 --> 00:14:22,960
+ like the others. A card payment that doesn't look like any of your normal
+
+139
+00:14:22,960 --> 00:14:31,190
+ payments might be fraud. So unsupervised learning is great for exploring data but
+
+140
+00:14:31,190 --> 00:14:39,310
+ the model can't tell you what the groups mean. A human has to look at them and give
+
+141
+00:14:39,310 --> 00:14:46,610
+ them basically names. They're also a third kind. It's called reinforcement learning
+
+142
+00:14:46,610 --> 00:14:54,330
+ where a program learns by trial and error with the rewards, for example, like a game,
+
+143
+00:14:54,330 --> 00:15:10,940
+ game AI or a robot learning to walk. So yeah, unsupervised. So which kind is it? Well,
+
+144
+00:15:10,940 --> 00:15:30,450
+ maybe let's practice. Take two minutes. Try to find the person next to you. It's pretty hard now that we are online.
+
+145
+00:15:30,450 --> 00:15:51,370
+ Or maybe you can do it yourself. I mean, it's pretty hard. You want to do it with your friend.
+
+146
+00:15:51,370 --> 00:16:02,530
+ So we take two minutes and answer these questions. So from one to five here.
+
+147
+00:16:02,530 --> 00:18:19,920
+ You can just answer them in this chat if you want.
+
+148
+00:18:19,920 --> 00:18:24,620
+ Cool. Most of you have answered it correctly. We can go through them one by one.
+
+149
+00:18:24,620 --> 00:18:32,050
+ So the first one: predict how many people will visit the website tomorrow. And that is, like many of you said,
+
+150
+00:18:32,050 --> 00:18:38,000
+ that is supervised regression. Because it's a number in this case.
+
+151
+00:18:38,000 --> 00:18:45,560
+ Two: group new articles by topic without any topic labels. And that should be unsupervised.
+
+152
+00:18:45,560 --> 00:18:53,050
+ Basically clustering. Answer number three: decide if an x-ray shows a broken bone.
+
+153
+00:18:53,050 --> 00:18:59,380
+ That is supervised as well. Because it's a yes or no question.
+
+154
+00:18:59,380 --> 00:19:08,590
+ So it's classifications as well. Four: also supervised. Age is a number.
+
+155
+00:19:08,590 --> 00:19:17,330
+ So supervised regression. Some would say classification into age groups.
+
+156
+00:19:17,330 --> 00:19:28,910
+ Both work if they basically explain it. Five is unsupervised. This is an anomaly detection.
+
+157
+00:19:28,910 --> 00:19:34,410
+ So find odd readings from a factory machine. So that's unsupervised.
+
+158
+00:19:34,410 --> 00:19:50,410
+ Now that we get that out of the way. Clear question. So for example, not let's do AI.
+
+159
+00:19:50,410 --> 00:19:56,810
+ But which customers are likely to leave in the next three months?
+
+160
+00:19:56,810 --> 00:20:03,240
+ We ask clear question here. Number one. Number two: collect data.
+
+161
+00:20:03,240 --> 00:20:11,560
+ Often from a database. You know how to query. By now, hopefully.
+
+162
+00:20:11,560 --> 00:20:17,000
+ Three: clean and prepare the data. Well, basically we prepare it.
+
+163
+00:20:17,000 --> 00:20:22,320
+ We fix missing values. We turn text into numbers.
+
+164
+00:20:22,320 --> 00:20:25,730
+ We remove columns. That doesn't make sense, for example.
+
+165
+00:20:25,730 --> 00:20:30,550
+ Four: split into training and test data.
+
+166
+00:20:30,550 --> 00:20:40,240
+ Part of the data is for training, basically. And the part is kept hidden for testing later.
+
+167
+00:20:41,610 --> 00:20:48,580
+ We'll talk about why tomorrow. Five: train a model.
+
+168
+00:20:48,580 --> 00:20:53,640
+ And that's the part people think of as machine learning.
+
+169
+00:20:53,640 --> 00:20:57,740
+ And in code, it's often one line.
+
+170
+00:20:57,740 --> 00:21:00,540
+ Evaluate.
+
+171
+00:21:00,540 --> 00:21:06,430
+ Well, is it good enough? Better than guessing?
+
+172
+00:21:06,430 --> 00:21:11,950
+ And that's the whole, basically, topic later this week.
+
+173
+00:21:11,950 --> 00:21:22,540
+ Seven: use it and keep checking it, because the world changes and the models get worse over time.
+
+174
+00:21:22,540 --> 00:21:25,160
+ So it's not a straight line.
+
+175
+00:21:25,160 --> 00:21:34,280
+ Often you evaluate, find it's not good enough, and maybe go back to get more data or better features.
+
+176
+00:21:34,280 --> 00:21:40,890
+ If I ask you a question, now this is basically how we do it.
+
+177
+00:21:40,890 --> 00:21:47,610
+ But if I ask you a question, so which step do you think takes the most time in a real project?
+
+178
+00:21:47,610 --> 00:22:01,720
+ I know I have been sitting with stuff for months, sometimes.
+
+179
+00:22:01,720 --> 00:22:04,600
+ But which of all of these steps?
+
+180
+00:22:04,600 --> 00:22:07,640
+ Okay?
+
+181
+00:22:07,640 --> 00:22:20,290
+ Yeah, you are not wrong.
+
+182
+00:22:20,290 --> 00:22:34,840
+ I would say step number two and three, because collecting might take some time.
+
+183
+00:22:34,840 --> 00:22:38,750
+ I have really cool stories about that.
+
+184
+00:22:38,750 --> 00:22:43,990
+ I have been collecting data from two different continents in one project.
+
+185
+00:22:43,990 --> 00:22:51,280
+ And that took time, because we had to have one person travel to those countries and collect the data and come back.
+
+186
+00:22:51,280 --> 00:22:53,360
+ So that took a while.
+
+187
+00:22:53,360 --> 00:23:05,700
+ So collecting might take, and cleaning also the data takes time as well.
+
+188
+00:23:05,700 --> 00:23:08,890
+ I would not say that training takes that much time.
+
+189
+00:23:08,890 --> 00:23:17,400
+ So collect and clean.
+
+190
+00:23:17,400 --> 00:23:26,710
+ There is an old saying in computing: garbage in, garbage out.
+
+191
+00:23:26,710 --> 00:23:30,850
+ So if the data is bad, the model will be bad.
+
+192
+00:23:30,850 --> 00:23:32,850
+ And no algorithm can actually fix that.
+
+193
+00:23:32,850 --> 00:23:37,190
+ A model can only learn what's in the data.
+
+194
+00:23:37,190 --> 00:23:46,580
+ If the data has typos, or missing values, or maybe have duplicates, or is maybe five years old.
+
+195
+00:23:46,580 --> 00:23:49,160
+ The model is going to learn from that.
+
+196
+00:23:49,160 --> 00:23:59,240
+ So in real projects, I mean, data scientists often say they spend most of the time getting and cleaning the data, not training the models.
+
+197
+00:23:59,240 --> 00:24:08,790
+ And often, getting more good data helps more than choosing a fancier model sometimes.
+
+198
+00:24:08,790 --> 00:24:16,450
+ So the good news for you: you already know SQL, and know SQL, and Python.
+
+199
+00:24:16,450 --> 00:24:22,020
+ And those are exactly the skills you need for this week, at least.
+
+200
+00:24:22,020 --> 00:24:29,730
+ The model itself is maybe a few lines of code.
+
+201
+00:24:29,730 --> 00:24:36,970
+ So the tools: well, Python, as always, we're going to use something called Pandas
+
+202
+00:24:36,970 --> 00:24:39,670
+ for working with tables.
+
+203
+00:24:39,670 --> 00:24:45,200
+ You read, for example, a CSV file into something called a data frame,
+
+204
+00:24:45,200 --> 00:24:48,160
+ which is like a table in Python.
+
+205
+00:24:48,160 --> 00:24:52,640
+ Also scikit-learn, the most used library for classic machine learning.
+
+206
+00:24:52,640 --> 00:24:55,920
+ Models for splitting the data.
+
+207
+00:24:55,920 --> 00:24:58,590
+ And also evaluation.
+
+208
+00:24:58,590 --> 00:25:01,720
+ And matplotlib is for charts.
+
+209
+00:25:01,720 --> 00:25:07,660
+ You can install these with basically pip commands.
+
+210
+00:25:07,660 --> 00:25:14,650
+ Also you can do it in Mac.
+
+211
+00:25:14,650 --> 00:25:18,420
+ You will try this when you get the lab later.
+
+212
+00:25:18,420 --> 00:25:25,910
+ And scikit-learn is imported as esky-learn in the code.
+
+213
+00:25:25,910 --> 00:25:30,310
+ And that's just its short name, basically.
+
+214
+00:25:30,310 --> 00:25:40,590
+ Every model works the same way.
+
+215
+00:25:40,590 --> 00:25:44,310
+ I mean, here's the best thing about scikit-learn.
+
+216
+00:25:44,310 --> 00:25:48,570
+ Every model works the same way.
+
+217
+00:25:48,570 --> 00:25:50,500
+ I mean, it's three steps.
+
+218
+00:25:50,500 --> 00:25:53,200
+ One, create the model.
+
+219
+00:25:53,200 --> 00:25:59,270
+ Two, that's where it basically learns from X and Y.
+
+220
+00:25:59,270 --> 00:26:07,020
+ Three, we predict on, for example, new data where we only know X.
+
+221
+00:26:07,020 --> 00:26:12,430
+ Fit means actually learn.
+
+222
+00:26:12,430 --> 00:26:18,620
+ Predict means use what you learned.
+
+223
+00:26:18,620 --> 00:26:23,260
+ And because every model has the same fit and predict,
+
+224
+00:26:23,260 --> 00:26:30,120
+ you can swap the model from, for example, linear regression to a decision tree
+
+225
+00:26:30,120 --> 00:26:32,770
+ or maybe to a neural network.
+
+226
+00:26:32,770 --> 00:26:39,140
+ And the only thing we have to do is change the first line.
+
+227
+00:26:39,140 --> 00:26:43,130
+ The rest of the code stays the same.
+
+228
+00:26:43,130 --> 00:26:50,400
+ Hopefully, in the labs, you're probably going to do that.
+
+229
+00:26:50,400 --> 00:26:53,650
+ You don't need to remember the code now.
+
+230
+00:26:53,650 --> 00:26:55,490
+ Just remember the pattern.
+
+231
+00:26:55,490 --> 00:26:58,270
+ Create, fit, predict.
+
+232
+00:26:58,270 --> 00:27:08,860
+ First model, I mean, it's a straight line here.
+
+233
+00:27:08,860 --> 00:27:11,740
+ Let's look at our real first model.
+
+234
+00:27:11,740 --> 00:27:17,370
+ This is the apartment data you'll use maybe this afternoon.
+
+235
+00:27:17,370 --> 00:27:20,250
+ 400 apartments in Uppsala.
+
+236
+00:27:20,250 --> 00:27:23,390
+ Each dot is one apartment.
+
+237
+00:27:23,390 --> 00:27:30,290
+ Its area on the X-axis and its price on the Y-axis.
+
+238
+00:27:30,290 --> 00:27:32,380
+ You can see the pattern.
+
+239
+00:27:32,380 --> 00:27:38,300
+ Bigger apartments costs more, but there is a spread.
+
+240
+00:27:38,300 --> 00:27:45,420
+ Two apartments of 60 square meters can have very different prices
+
+241
+00:27:45,420 --> 00:27:50,620
+ because of the district, the floor, the balcony and so on and so on.
+
+242
+00:27:50,620 --> 00:27:55,590
+ Linear regression is the simplest model there is.
+
+243
+00:27:55,590 --> 00:28:01,620
+ It finds the straight line that fits the dots best.
+
+244
+00:28:01,620 --> 00:28:13,590
+ And by best, it means the line where the total distance to the dots is as small as possible, basically.
+
+245
+00:28:13,590 --> 00:28:21,240
+ So once we have that line, we can now predict for maybe, yeah, for any area.
+
+246
+00:28:21,240 --> 00:28:29,680
+ You can go, I mean, you can go up the line and read off the price, basically.
+
+247
+00:28:29,680 --> 00:28:34,990
+ So if you look at the chart here, I have a question.
+
+248
+00:28:34,990 --> 00:28:41,000
+ What would the model guess for 100 square meters apartment?
+
+249
+00:28:41,000 --> 00:28:59,740
+ Roughly 4.2, someone says.
+
+250
+00:28:59,740 --> 00:29:02,910
+ A little bit above 4, yeah, around that.
+
+251
+00:29:02,910 --> 00:29:22,000
+ So it's around 4 or 5, I would say.
+
+252
+00:29:22,000 --> 00:29:35,290
+ Intercepted, yeah, 4.2, yeah, be correct.
+
+253
+00:29:35,290 --> 00:29:39,130
+ Okay, so what did the model learn?
+
+254
+00:29:39,130 --> 00:29:42,960
+ I mean, it's just two numbers here.
+
+255
+00:29:42,960 --> 00:29:47,740
+ The coefficient about 38,000 square meters.
+
+256
+00:29:47,740 --> 00:29:49,420
+ That's the slope of the line.
+
+257
+00:29:49,420 --> 00:29:55,840
+ Every extra square meter adds about around 38,000 crown to the price.
+
+258
+00:29:55,840 --> 00:30:09,460
+ And the intercept about 5.2, like someone said, where the line basically crosses zero.
+
+259
+00:30:09,460 --> 00:30:13,150
+ You don't have to actually read too much into that one.
+
+260
+00:30:13,150 --> 00:30:17,660
+ Nobody sells a zero square meter apartment, of course.
+
+261
+00:30:17,660 --> 00:30:33,600
+ So the price equals 4.2, 4.5, whatever, plus the 38,000 times, basically, the area.
+
+262
+00:30:33,600 --> 00:30:40,200
+ So for 70 square meters, that's about 3.1 million, let's say.
+
+263
+00:30:40,200 --> 00:30:43,400
+ And that's what training means here.
+
+264
+00:30:43,400 --> 00:30:49,360
+ Finding the two numbers that make the line fit the data best.
+
+265
+00:30:49,360 --> 00:30:56,750
+ Bigger models learn many more numbers and their network can learn millions.
+
+266
+00:30:56,750 --> 00:31:00,020
+ But the idea is the same.
+
+267
+00:31:00,020 --> 00:31:10,210
+ We learn numbers from data.
+
+268
+00:31:10,210 --> 00:31:15,330
+ Famous quote here from a statistician called George Barks.
+
+269
+00:31:15,330 --> 00:31:20,800
+ All models are wrong, but some are useful.
+
+270
+00:31:20,800 --> 00:31:27,980
+ Our line is wrong for almost every single apartment.
+
+271
+00:31:27,980 --> 00:31:30,980
+ The dots aren't on the line.
+
+272
+00:31:30,980 --> 00:31:34,880
+ It ignores the district, the balcony, the condition of the kitchen.
+
+273
+00:31:34,880 --> 00:31:37,480
+ It's simplification, basically.
+
+274
+00:31:37,480 --> 00:31:39,670
+ But it's still useful.
+
+275
+00:31:39,670 --> 00:31:50,210
+ If you know nothing else about an apartment except its size, the line gives you a reasonable first guess.
+
+276
+00:31:50,210 --> 00:31:53,330
+ So the question is never, is the model right?
+
+277
+00:31:53,330 --> 00:31:55,740
+ It's how wrong is it?
+
+278
+00:31:55,740 --> 00:32:01,070
+ And is that good enough for what we want to do?
+
+279
+00:32:01,070 --> 00:32:08,530
+ A model that is 200,000 crowns off might be fine for a price estimate on a website.
+
+280
+00:32:08,530 --> 00:32:15,990
+ And terrible for a bank deciding a mortgage, I mean, deciding if you're going to take a loan or not.
+
+281
+00:32:15,990 --> 00:32:17,980
+ And that's what evaluation is about.
+
+282
+00:32:17,980 --> 00:32:23,450
+ Hopefully we can talk more about that later in this week.
+
+283
+00:32:23,450 --> 00:32:28,160
+ Yeah, this is actually the labs.
+
+284
+00:32:28,160 --> 00:32:34,250
+ I will actually give you a lab today.
+
+285
+00:32:34,250 --> 00:32:42,970
+ So we'll start slowly here and I'm going to give you some exercises to do and some files as well.
+
+286
+00:32:42,970 --> 00:32:54,820
+ So if you sum this up a little bit.
+
+287
+00:32:54,820 --> 00:32:58,880
+ Machine learning equals learning rules from examples.
+
+288
+00:32:58,880 --> 00:33:03,120
+ So features X are used to predict the label Y.
+
+289
+00:33:03,120 --> 00:33:06,590
+ Supervised with answers.
+
+290
+00:33:06,590 --> 00:33:10,560
+ Regressions, a number or classification.
+
+291
+00:33:10,560 --> 00:33:13,480
+ No, sorry. Regression is a number.
+
+292
+00:33:13,480 --> 00:33:15,480
+ Classification is a category.
+
+293
+00:33:15,480 --> 00:33:17,480
+ Unsupervised is no answers.
+
+294
+00:33:17,480 --> 00:33:22,230
+ Find basically groups or odd examples.
+
+295
+00:33:22,230 --> 00:33:25,620
+ We also have talked about scikit-learn.
+
+296
+00:33:25,620 --> 00:33:28,960
+ We create, we fit and we predict.
+
+297
+00:33:28,960 --> 00:33:34,650
+ All models are wrong, but some are useful, like the old saying here.
+
+298
+00:33:34,650 --> 00:33:42,750
+ If it still feels unclear, you can always ask me or Aladdin.
+
+299
+00:33:42,750 --> 00:33:44,730
+ He can also answer these questions.
+
+300
+00:33:44,730 --> 00:33:52,290
+ It's much easier to fix a question.
+
+301
+00:33:52,290 --> 00:33:56,290
+ If you have any question, you can ask now if you want, of course.
+
+302
+00:33:56,290 --> 00:34:00,230
+ But I will give you, I will get your hands dirty right on.
+
+303
+00:34:00,230 --> 00:34:08,230
+ So what you can do is take some break, maybe grab some coffee and upload some labs for you guys.
+
+304
+00:34:08,230 --> 00:34:13,160
+ Do you have any questions?
+
+305
+00:34:13,160 --> 00:34:22,490
+ Of course, upload slides as well.
+
+306
+00:34:22,490 --> 00:34:28,340
+ And I will create a new folder in our files.
+
+307
+00:34:28,340 --> 00:34:30,340
+ We will call it machine learning, deep learning.
+
+308
+00:34:30,340 --> 00:34:33,610
+ So we don't get confused.
+
+309
+00:34:33,610 --> 00:34:37,390
+ All right.
+
+310
+00:34:37,390 --> 00:34:41,390
+ So if you don't have any questions, take some, take coffee, grab a cup of coffee.
+
+311
+00:34:41,390 --> 00:34:44,390
+ 10 minutes and then upload the lab for you guys.
+
+312
+00:34:44,390 --> 00:34:52,770
+ Que to!
+

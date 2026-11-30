@@ -1,0 +1,19 @@
+What is machine learning?;Machine learning is a method of teaching computers using examples instead of explicit rules, where computers learn underlying patterns from data rather than following fixed instructions.
+
+How does machine learning differ from traditional programming?;In traditional programming, explicit rules are written manually, while in machine learning, examples with correct answers are provided so the computer can learn the patterns itself.
+
+What are the three main types of machine learning?;The three main types are supervised learning (with labeled examples), unsupervised learning (without labels, finding patterns), and reinforcement learning (learning through trial and error with rewards).
+
+What is supervised learning used for?;Supervised learning is used for prediction tasks where training examples include both input features and correct answers, like predicting prices or classifying emails as spam.
+
+What is the difference between regression and classification problems?;Regression predicts continuous numerical values like price or time, while classification predicts discrete categories from a fixed set like spam/not spam or digit recognition.
+
+What are features and labels in machine learning?;Features (X) are input variables used to make predictions, while labels (Y) are what we want to predict, such as apartment price based on area and district.
+
+What is the purpose of splitting data into training and test sets?;Splitting data allows us to train the model on one portion and evaluate its performance on unseen data to check how well it generalizes.
+
+What is a model in machine learning?;A model is the learned rules or patterns that result from training a machine learning algorithm, which can then be used to make predictions on new data.
+
+What are the seven steps of the machine learning workflow?;The steps are: ask a question, collect data, clean and prepare data, split into train/test sets, train a model, evaluate performance, and use/monitor the deployed model.
+
+Why is data quality important in machine learning?;Data quality is crucial because models learn from examples, so poor or incorrect data leads to inaccurate predictions ("garbage in, garbage out").

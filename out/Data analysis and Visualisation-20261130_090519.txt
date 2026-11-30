@@ -1,0 +1,312 @@
+Yes, it's machine learning. Basically, to sum it up a little bit, it's basically teaching computers with examples instead of rules.
+As always, well, this week we're going to focus on that, machine learning and deep learning.
+So this morning is only some theory, so no code alongs here.
+We don't need any laptops open, or I guess you need it to hear me talk, listen.
+We can, of course, ask questions and we can discuss.
+And after lunch, or maybe before lunch, or after this lecture, I'm going to give you a lab as well.
+Okay, so this week is about machine learning, as you heard.
+Basically, how computers learn from data.
+It's the part of the course where we go from storing and moving data, which you're kind of done with SQL and MongoDB and NoSQL.
+Basically, using data to make predictions.
+AI, machine learning and deep learning.
+Well, these three words, people often mix up all the time.
+So if you think of them as boxes inside boxes, artificial intelligence is the biggest box.
+So any computer program that does something looks smart, basically.
+I mean, an old chess program from the 1990s is maybe we can call that AI as well.
+Even though a human wrote all its rules.
+Even though a human wrote all its rules.
+Machine learning is a part of AI.
+So the difference, basically, nobody writes the rules.
+The program learns them from examples.
+So for example, if you take a spam filter, it has seen millions of emails marked as spam or not spam.
+And basically, after a while, it had learned what a spam look looks like.
+Deep learning is part of the machine learning that uses big neural networks with many, many layers.
+And that's what's behind, for example, face recognition, translation, chat GPT.
+We will look at neural networks maybe later this week.
+So, all deep learning and machine learning is machine learning and all machine learning is AI, you can say.
+But not the other way around.
+So if I ask a question here.
+Is a calculator AI?
+No.
+A calculator just follows fixed rules of math.
+A self-driving car, on the other hand, yes, that is.
+Most of the time, it uses machine learning or deep learning to see the road, for example.
+Rules of learning.
+I mean, in normal programming, the way you worked so far, you write rules.
+So if the price is over 1,000, give free shipping, for example.
+The computer takes your rules and some data and gives maybe an answer.
+Machine learning, on the other hand, flips it a little bit.
+You give the computer data and the answers, a lot of examples, and it figures out, basically, the rules itself.
+So the result, the learned rules, is called a model.
+Why?
+Because some rules are most, I mean, some rules are almost impossible to write by hand.
+For example, try to write the rules for this picture shows a cat.
+Maybe it has pointy ears.
+Maybe it has pointy ears.
+Maybe it has pointy ears.
+Maybe it has pointy ears.
+Maybe it has pointy ears.
+Same dog have those, I mean, some dog have those as well.
+Whiskers, maybe it has whiskers.
+But so do seals as well.
+So it's much easier to show the computer 10,000 pictures of a cat and 10,000 of a dog and let it learn.
+It's the same thing with the spam or no spam example.
+Spammers change their tricks every week.
+A spam filter that learns from new examples keeps up.
+Basically, a list of rules someone wrote last year doesn't.
+Machine learning isn't science fiction, as many of you probably have seen.
+You've seen it many times a day.
+For example, Spotify guesses what song you like.
+Your email guesses if a message is a spam or not.
+Your bank, for example, checks every card payment and tries to guess if it's a fraud.
+In a fraction of a second, this happens.
+Google Maps, for example, predicts how long your trip will take from traffic data.
+Your phone recognizes your face and guesses the next word you will type, for example.
+And chatbots like ChatGPT or Cloud or whatever, perplexity, whatever you guys are using.
+At the core, they are models that have learned to predict the next word in text.
+And, of course, it's trained on enormous amounts of text.
+And that's deep learning.
+If you notice that every row is a prediction, and that's the key word for this week.
+A machine learning model makes predictions from data.
+If you look at, yeah, this looks pretty, yeah, could be a better picture, but it doesn't matter.
+If you look at the small table here, we have apartments.
+So each row is one example, one apartment.
+Some people say sample or observation.
+It basically means the same thing.
+The column we use to make the predictions are called features.
+Area, district, balcony, whatever.
+And in code, we call them X with a capital X because it's a table.
+And the column we want to predict is the label or maybe or the target.
+And here it's the price.
+In the code, it's called Y, a small Y.
+Sorry, because it's a single column.
+So the whole idea of machine learning in one sentence is learn the connection between X and Y from old examples.
+So we can predict Y for the new examples where we only know X.
+So a new apartment comes on the market.
+We know its area, district, balcony, and the model guesses the price.
+Supervised learning.
+The most common kind of machine learning is supervised learning.
+I mean, supervised means every example in the data comes with the right answer.
+So every apartment has its real price.
+So every old email is marked as spam or not spam, for example.
+The model learns from these answers, a bit like a supervisor checking its homework.
+And then it can predict answers from new examples.
+So think of a student practicing with old exams that have the answers at the back.
+They try, they check the answer, they adjust, they try again.
+After many exams, they can answer new questions they've never seen.
+And that's basically what supervised learning is.
+So most of what companies use machine learning for, when they use machine learning, most of the time it's supervised.
+So it's examples like prices, demand, fraud, diagnosis, and so on and so on.
+So if I ask an open question here to the class.
+So where do the answers in the training data come from?
+Anyone wants to answer that question?
+Where do the answers in the training data?
+From humans.
+From humans, yeah.
+So basically...
+People label it by hand, like annotations.
+Yeah, exactly.
+People labeling the data by hand.
+So basically, the short answer is from history.
+And labeling by hand is often pretty expensive, if you ask me.
+Regression or classification?
+I mean, supervised learning answers two kinds of questions.
+The first one is regression.
+The answer is a number.
+How much will this apartment cost?
+How many minutes until the bus arrives, for example?
+How much will we sell next month?
+So basically, any number on a scale.
+Classification?
+That answers the category.
+So spam or not spam?
+Or, for example, which digit from 0 to 9 is in a picture, for example?
+Will this customer leave?
+Yes or no?
+So it's a fixed set of possible answers.
+A trick to tell them apart is can the answer be 3.7?
+If yes, if the answer is yes, regression.
+If the answer is one of a list of options, then we will call it classification.
+But be careful.
+The name logistic regression, which we will maybe talk about tomorrow, is actually a classification method.
+It's bad naming, if you ask me, but I think it's too late to change it.
+So for example, if you ask me, I think it's too late to ask me, I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, and I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask you, but I think it's too late to ask me, but I think it's too late to ask me, but I think it's too late to ask me.
+all its customers and the model finds, for example, maybe three groups: those who
+buy often but cheap, those who buy rarely but expensive and those who barely buy
+at all. Nobody told the model those groups exist. Another use is anomaly detection.
+It's called anomaly detection. That's how we say it. Basically, finding examples that don't look
+like the others. A card payment that doesn't look like any of your normal
+payments might be fraud. So unsupervised learning is great for exploring data but
+the model can't tell you what the groups mean. A human has to look at them and give
+them basically names. They're also a third kind. It's called reinforcement learning
+where a program learns by trial and error with the rewards, for example, like a game,
+game AI or a robot learning to walk. So yeah, unsupervised. So which kind is it? Well,
+maybe let's practice. Take two minutes. Try to find the person next to you. It's pretty hard now that we are online.
+Or maybe you can do it yourself. I mean, it's pretty hard. You want to do it with your friend.
+So we take two minutes and answer these questions. So from one to five here.
+You can just answer them in this chat if you want.
+Cool. Most of you have answered it correctly. We can go through them one by one.
+So the first one: predict how many people will visit the website tomorrow. And that is, like many of you said,
+that is supervised regression. Because it's a number in this case.
+Two: group new articles by topic without any topic labels. And that should be unsupervised.
+Basically clustering. Answer number three: decide if an x-ray shows a broken bone.
+That is supervised as well. Because it's a yes or no question.
+So it's classifications as well. Four: also supervised. Age is a number.
+So supervised regression. Some would say classification into age groups.
+Both work if they basically explain it. Five is unsupervised. This is an anomaly detection.
+So find odd readings from a factory machine. So that's unsupervised.
+Now that we get that out of the way. Clear question. So for example, not let's do AI.
+But which customers are likely to leave in the next three months?
+We ask clear question here. Number one. Number two: collect data.
+Often from a database. You know how to query. By now, hopefully.
+Three: clean and prepare the data. Well, basically we prepare it.
+We fix missing values. We turn text into numbers.
+We remove columns. That doesn't make sense, for example.
+Four: split into training and test data.
+Part of the data is for training, basically. And the part is kept hidden for testing later.
+We'll talk about why tomorrow. Five: train a model.
+And that's the part people think of as machine learning.
+And in code, it's often one line.
+Evaluate.
+Well, is it good enough? Better than guessing?
+And that's the whole, basically, topic later this week.
+Seven: use it and keep checking it, because the world changes and the models get worse over time.
+So it's not a straight line.
+Often you evaluate, find it's not good enough, and maybe go back to get more data or better features.
+If I ask you a question, now this is basically how we do it.
+But if I ask you a question, so which step do you think takes the most time in a real project?
+I know I have been sitting with stuff for months, sometimes.
+But which of all of these steps?
+Okay?
+Yeah, you are not wrong.
+I would say step number two and three, because collecting might take some time.
+I have really cool stories about that.
+I have been collecting data from two different continents in one project.
+And that took time, because we had to have one person travel to those countries and collect the data and come back.
+So that took a while.
+So collecting might take, and cleaning also the data takes time as well.
+I would not say that training takes that much time.
+So collect and clean.
+There is an old saying in computing: garbage in, garbage out.
+So if the data is bad, the model will be bad.
+And no algorithm can actually fix that.
+A model can only learn what's in the data.
+If the data has typos, or missing values, or maybe have duplicates, or is maybe five years old.
+The model is going to learn from that.
+So in real projects, I mean, data scientists often say they spend most of the time getting and cleaning the data, not training the models.
+And often, getting more good data helps more than choosing a fancier model sometimes.
+So the good news for you: you already know SQL, and know SQL, and Python.
+And those are exactly the skills you need for this week, at least.
+The model itself is maybe a few lines of code.
+So the tools: well, Python, as always, we're going to use something called Pandas
+for working with tables.
+You read, for example, a CSV file into something called a data frame,
+which is like a table in Python.
+Also scikit-learn, the most used library for classic machine learning.
+Models for splitting the data.
+And also evaluation.
+And matplotlib is for charts.
+You can install these with basically pip commands.
+Also you can do it in Mac.
+You will try this when you get the lab later.
+And scikit-learn is imported as esky-learn in the code.
+And that's just its short name, basically.
+Every model works the same way.
+I mean, here's the best thing about scikit-learn.
+Every model works the same way.
+I mean, it's three steps.
+One, create the model.
+Two, that's where it basically learns from X and Y.
+Three, we predict on, for example, new data where we only know X.
+Fit means actually learn.
+Predict means use what you learned.
+And because every model has the same fit and predict,
+you can swap the model from, for example, linear regression to a decision tree
+or maybe to a neural network.
+And the only thing we have to do is change the first line.
+The rest of the code stays the same.
+Hopefully, in the labs, you're probably going to do that.
+You don't need to remember the code now.
+Just remember the pattern.
+Create, fit, predict.
+First model, I mean, it's a straight line here.
+Let's look at our real first model.
+This is the apartment data you'll use maybe this afternoon.
+400 apartments in Uppsala.
+Each dot is one apartment.
+Its area on the X-axis and its price on the Y-axis.
+You can see the pattern.
+Bigger apartments costs more, but there is a spread.
+Two apartments of 60 square meters can have very different prices
+because of the district, the floor, the balcony and so on and so on.
+Linear regression is the simplest model there is.
+It finds the straight line that fits the dots best.
+And by best, it means the line where the total distance to the dots is as small as possible, basically.
+So once we have that line, we can now predict for maybe, yeah, for any area.
+You can go, I mean, you can go up the line and read off the price, basically.
+So if you look at the chart here, I have a question.
+What would the model guess for 100 square meters apartment?
+Roughly 4.2, someone says.
+A little bit above 4, yeah, around that.
+So it's around 4 or 5, I would say.
+Intercepted, yeah, 4.2, yeah, be correct.
+Okay, so what did the model learn?
+I mean, it's just two numbers here.
+The coefficient about 38,000 square meters.
+That's the slope of the line.
+Every extra square meter adds about around 38,000 crown to the price.
+And the intercept about 5.2, like someone said, where the line basically crosses zero.
+You don't have to actually read too much into that one.
+Nobody sells a zero square meter apartment, of course.
+So the price equals 4.2, 4.5, whatever, plus the 38,000 times, basically, the area.
+So for 70 square meters, that's about 3.1 million, let's say.
+And that's what training means here.
+Finding the two numbers that make the line fit the data best.
+Bigger models learn many more numbers and their network can learn millions.
+But the idea is the same.
+We learn numbers from data.
+Famous quote here from a statistician called George Barks.
+All models are wrong, but some are useful.
+Our line is wrong for almost every single apartment.
+The dots aren't on the line.
+It ignores the district, the balcony, the condition of the kitchen.
+It's simplification, basically.
+But it's still useful.
+If you know nothing else about an apartment except its size, the line gives you a reasonable first guess.
+So the question is never, is the model right?
+It's how wrong is it?
+And is that good enough for what we want to do?
+A model that is 200,000 crowns off might be fine for a price estimate on a website.
+And terrible for a bank deciding a mortgage, I mean, deciding if you're going to take a loan or not.
+And that's what evaluation is about.
+Hopefully we can talk more about that later in this week.
+Yeah, this is actually the labs.
+I will actually give you a lab today.
+So we'll start slowly here and I'm going to give you some exercises to do and some files as well.
+So if you sum this up a little bit.
+Machine learning equals learning rules from examples.
+So features X are used to predict the label Y.
+Supervised with answers.
+Regressions, a number or classification.
+No, sorry. Regression is a number.
+Classification is a category.
+Unsupervised is no answers.
+Find basically groups or odd examples.
+We also have talked about scikit-learn.
+We create, we fit and we predict.
+All models are wrong, but some are useful, like the old saying here.
+If it still feels unclear, you can always ask me or Aladdin.
+He can also answer these questions.
+It's much easier to fix a question.
+If you have any question, you can ask now if you want, of course.
+But I will give you, I will get your hands dirty right on.
+So what you can do is take some break, maybe grab some coffee and upload some labs for you guys.
+Do you have any questions?
+Of course, upload slides as well.
+And I will create a new folder in our files.
+We will call it machine learning, deep learning.
+So we don't get confused.
+All right.
+So if you don't have any questions, take some, take coffee, grab a cup of coffee.
+10 minutes and then upload the lab for you guys.
+Que to!
