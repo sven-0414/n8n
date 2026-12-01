@@ -1,0 +1,580 @@
+1
+00:00:07,520 --> 00:00:18,270
+ all right thank you okay welcome back as you can see in front of you today's topic is a regression
+
+2
+00:00:18,270 --> 00:00:29,040
+ classification and clustering basically three kinds of questions a model can answer it says here
+
+3
+00:00:29,040 --> 00:00:39,000
+ uh as always uh this morning is also theory so no code along so you don't need your you don't need
+
+4
+00:00:39,000 --> 00:00:48,210
+ to code along with me after lunch or after this lecture actually uh you're gonna write code yourself
+
+5
+00:00:48,210 --> 00:00:57,770
+ of course if something is unclear just stop and ask me so if you wonder about it then someone else
+
+6
+00:00:57,770 --> 00:01:11,650
+ does too so goals today's goals yesterday we met the big ideas and hopefully you train the model
+
+7
+00:01:11,650 --> 00:01:24,120
+ with one feature for example area today we go deeper into three kinds of tasks so regression
+
+8
+00:01:24,120 --> 00:01:33,470
+ classification and clustering we also see how to you i mean how to use many features at once
+
+9
+00:01:33,470 --> 00:01:44,020
+ basically how to handle text columns like the district and why we must always hide part of the
+
+10
+00:01:44,020 --> 00:01:56,160
+ data from the model then three classification models one way of finding groups without labels and why
+
+11
+00:01:56,160 --> 00:02:08,790
+ scaling also matters a little recap from yesterday so what is machine learning well machine learning
+
+12
+00:02:08,790 --> 00:02:19,250
+ equals learning rules from example i would say so feature x are used to predict the label y
+
+13
+00:02:19,250 --> 00:02:31,030
+ if you remember that we also talked about supervised supervised learning with answers of course regressions
+
+14
+00:02:31,030 --> 00:02:40,670
+ equals a number and classifications classification equals a category then we have unsupervised learning
+
+15
+00:02:40,670 --> 00:02:51,730
+ basically find groups or odd examples also looked into a little bit of psychic learn we talked about
+
+16
+00:02:51,730 --> 00:03:08,270
+ create fit and predict so basically all models are wrong some are useful so i will start the day with one
+
+17
+00:03:08,270 --> 00:03:16,250
+ question to the class here so you can answer in the chat as usual my first question is what is the difference
+
+18
+00:03:16,250 --> 00:03:31,370
+ between uh let me just write the question what is the difference between a feature and the label what
+
+19
+00:03:31,370 --> 00:04:31,670
+ is the difference between a feature and a label yeah basically input output yeah so basically yeah you guys
+
+20
+00:04:31,670 --> 00:04:42,800
+ are right a feature x for example is information we use to predict and the label is the answer we want to
+
+21
+00:04:42,800 --> 00:04:58,370
+ predict another question is if i say guess the number of visitors tomorrow is that regression or classification
+
+22
+00:04:58,370 --> 00:05:28,290
+ you're pretty fast yeah it is regression the answer is a number that's correct okay last question then do
+
+23
+00:05:29,330 --> 00:06:03,940
+ let me see maybe i can write it to what do uh fit and predict it's a little bit harder maybe
+
+24
+00:06:05,440 --> 00:06:39,890
+ yeah there so fit equals the model learns from x and y and predict equals
+
+25
+00:06:40,690 --> 00:07:32,920
+ the model gives uh model gives uh model gives answers for new x all right there is the questions okay regressions okay so yesterday's model used only the area if you remember that but the price depends on more i mean the district the balcony the distance to the center
+
+26
+00:07:32,920 --> 00:07:42,870
+ of the center the year it was built linear regression can use all of them at once it learns one coefficient
+
+27
+00:07:42,870 --> 00:07:52,510
+ of coefficient per feature and these are roughly the numbers you will get in the lab so each square
+
+28
+00:07:52,510 --> 00:08:03,730
+ meter adds about 48 000 a balcony adds about 146 000 and every kilometer from the center takes away
+
+29
+00:08:03,730 --> 00:08:26,720
+ about 109 so notice the area coefficient changed from 38 000 yesterday to 48 000 now why well because now the model
+
+30
+00:08:26,720 --> 00:08:36,720
+ knows about the distance too so big apartments are often further out so yesterday the area had to
+
+31
+00:08:37,890 --> 00:08:50,250
+ explain that as well and when we add features the model can separate the effects with more useful features the model
+
+32
+00:08:50,330 --> 00:08:58,720
+ uh usually uh usually get better with something called useless features and it can get worse actually
+
+33
+00:08:59,440 --> 00:09:19,260
+ uh choosing features is a big part of the job models i mean models only understand numbers but district
+
+34
+00:09:19,260 --> 00:09:28,460
+ is text i mean you have centrum luthagen savia so what do we do here uh i mean the standard trick is called
+
+35
+00:09:28,460 --> 00:09:40,880
+ one hot encoding so for each district we make a new column with zero or one an apartment in in in in the center
+
+36
+00:09:40,880 --> 00:09:54,130
+ center gets one in the centrum column and zero everywhere else in pandas it's one line like get underscore dummies
+
+37
+00:09:54,130 --> 00:10:08,010
+ so why not just number them i mean centrum one luthagen two savya three because the model thinks savya is
+
+38
+00:10:08,010 --> 00:10:21,710
+ three times centrum or luthagen is between them so the number would invent an order that doesn't exist which
+
+39
+00:10:21,710 --> 00:10:30,940
+ would be crazy so the exception here if the if the categories really have an order like small medium large
+
+40
+00:10:30,940 --> 00:10:47,650
+ then one two three can make sense so if i ask another question to the class here you have a column pain
+
+41
+00:10:47,650 --> 00:10:57,980
+ payment and that has three values it has card swish or invoice so how many new columns does get underscore
+
+42
+00:10:57,980 --> 00:11:14,400
+ dummies make you can answer in the chat if you want so the column payment has three values it has card swish
+
+43
+00:11:14,400 --> 00:11:23,950
+ and invoice how many columns does a get underscore dummies make and the correct answer is three yes
+
+44
+00:11:23,950 --> 00:11:38,050
+ payment card payment swish payment invoice for example and this is very important never trust never never
+
+45
+00:11:38,050 --> 00:11:44,480
+ never test on the training data i mean this is one of the most important rules in machine learning
+
+46
+00:11:44,480 --> 00:11:52,650
+ so imagine a teacher who gives students the exam questions to practice on with answers and then
+
+47
+00:11:52,650 --> 00:12:04,180
+ gives gives them the exactly the same exam everyone would get maximum points on that exam
+
+48
+00:12:04,980 --> 00:12:15,880
+ does that prove that they have learned no they might just have memorized the answers and models can do the
+
+49
+00:12:15,880 --> 00:12:25,310
+ same thing memorizing the training data so we always we must always hide the part uh always hide part of the data
+
+50
+00:12:25,310 --> 00:12:36,840
+ at least so we train on the training data usually around 80 percent and the tests on the 20 percent the model has
+
+51
+00:12:36,840 --> 00:12:48,900
+ basically never seen and that's like the real world the the the model will meet apartments it has never seen so if a model is
+
+52
+00:12:48,900 --> 00:12:59,540
+ great on training uh training uh training data but bad on the test data it has basically memorized instead of
+
+53
+00:12:59,540 --> 00:13:18,460
+ learned and that's what's called overfitting and that's a bigger topic later this week maybe encode
+
+54
+00:13:18,460 --> 00:13:29,520
+ it's one function train underscore test underscore split you give it x and y and get four things back x and y for
+
+55
+00:13:29,520 --> 00:13:44,560
+ training and x and y for testing test size uh 0.2 means 20 percent for testing and the rows are picked at random
+
+56
+00:13:44,560 --> 00:13:54,600
+ actually and then we also have random underscore state and random is a problem when you want everyone in in
+
+57
+00:13:54,600 --> 00:14:04,550
+ the class to get the same numbers example with the fixed random underscore state the split is the same
+
+58
+00:14:04,550 --> 00:14:13,630
+ every time so the number 42 is just tradition from a science science fiction book any number works actually
+
+59
+00:14:13,630 --> 00:14:31,490
+ and this stratify is for classification in the churn data only about 17 percent of the customers left if we were
+
+60
+00:14:31,490 --> 00:14:42,070
+ unlucky the test set gets almost none of them so stratify equals y make sure both parts have
+
+61
+00:14:42,980 --> 00:15:05,230
+ the same share of the churners training validation and tests and one more step here often you try many
+
+62
+00:15:05,230 --> 00:15:13,390
+ models linear regression a tree maybe a neural network with different settings of course so how do you choose
+
+63
+00:15:13,390 --> 00:15:23,740
+ if you choose by looking at the test data you're slowly training on the test data yourself so by picking
+
+64
+00:15:23,740 --> 00:15:35,520
+ whatever happens to work on it basically so in a serious project there are three parts you have
+
+65
+00:15:35,520 --> 00:15:42,880
+ training data to learn and then you have developed validation data to compare the model and choose settings
+
+66
+00:15:43,650 --> 00:15:53,580
+ and then also the test data which you use only once at the very end to report basically how good the final model is
+
+67
+00:15:53,920 --> 00:16:01,720
+ so so so think of it like this the training data is the textbook the validation data is the practice exam
+
+68
+00:16:02,280 --> 00:16:10,430
+ and the test data is the real exam later maybe this week we'll see something called cross validation
+
+69
+00:16:10,430 --> 00:16:31,430
+ a smart way to get a validation score without throwing throwing away a data now classification simplest model
+
+70
+00:16:31,430 --> 00:16:42,860
+ is logistic regression yes it's called regression it's used for classification maybe you can blame the
+
+71
+00:16:42,860 --> 00:16:55,550
+ ones who actually came up with this that is actually true so instead of price it gives a probability
+
+72
+00:16:55,550 --> 00:17:08,480
+ so for each customer how likely are they to stay and how likely are they to leave the two always add up to one
+
+73
+00:17:08,480 --> 00:17:17,580
+ basically then we use something called threshold normally 0.5 if the probability of leaving is more than 50
+
+74
+00:17:18,140 --> 00:17:30,320
+ then the prediction is leaves okay he's leaving the probability is often more useful than yes or no so
+
+75
+00:17:30,320 --> 00:17:42,110
+ the web shop can for example sort its customers by risk and call the maybe call the top 50 even if even if
+
+76
+00:17:42,910 --> 00:17:52,890
+ none of them is about above 50 percent so logistic regression is fast works well on many problems and easy to
+
+77
+00:17:52,890 --> 00:18:04,110
+ explain because because like linear regression it learns one weight per feature so it's a very good first
+
+78
+00:18:04,110 --> 00:18:23,160
+ model to try okay let's if i if i'm gonna uh ask another question so let's just say customer has 45
+
+79
+00:18:23,160 --> 00:18:46,080
+ probability of leaving so what does the model predict is that useful information for the web shop because
+
+80
+00:18:46,080 --> 00:18:57,180
+ customer has 45 probability of leaving does the model actually predict well it will probably predict
+
+81
+00:18:57,180 --> 00:19:07,800
+ that the customer is staying but it is below 0.5 but 45 is a high risk so the web shop might still send
+
+82
+00:19:07,800 --> 00:19:22,940
+ that customer an offer classification decision tree yeah the second model is decision tree it's basically a
+
+83
+00:19:22,940 --> 00:19:35,720
+ flow chart of yes or no questions like the game 20 questions if you remember that the tree learns which
+
+84
+00:19:35,720 --> 00:19:47,050
+ questions split the data best so in the churn data the first question it picks is has it been more than
+
+85
+00:19:47,050 --> 00:19:57,870
+ about 185 days since the customer's last order if the answer is yes they probably left if no it asks more
+
+86
+00:19:57,870 --> 00:20:09,290
+ questions how many orders last year and so on and so on so at the end of each branch is an answer
+
+87
+00:20:09,770 --> 00:20:18,090
+ and the big advantage here you can you can actually read it you can show it to the boss and explain
+
+88
+00:20:18,890 --> 00:20:26,490
+ exactly why a customer was flagged for example and that's actually matters a lot in real life
+
+89
+00:20:26,490 --> 00:20:37,240
+ and the big risk i would say a tree that's allowed to grow grow deep keeps asking questions until it has
+
+90
+00:20:37,240 --> 00:20:48,870
+ memorized every customer so we can actually limit the depth here with max depth and we're going to come
+
+91
+00:20:48,870 --> 00:20:56,760
+ back to max depth on evaluation day later maybe and then we also have classification key nearest
+
+92
+00:20:56,760 --> 00:21:04,860
+ neighbors so the third model is the simplest idea of all it's usually called key nearest neighbors or key
+
+93
+00:21:04,860 --> 00:21:16,200
+ k and n to make a prediction for a new customer find the k customers in the training data that are most similar
+
+94
+00:21:16,200 --> 00:21:26,350
+ to them and similar means close here so similar numbers of orders similar days since the last order and
+
+95
+00:21:26,350 --> 00:21:39,070
+ so on and so on then we let them vote if four of the five nearest customers left we predict he left i mean leaves
+
+96
+00:21:39,070 --> 00:21:51,000
+ k is the number you choose and with k equals one you copy your single nearest neighbor very sensitive to
+
+97
+00:21:51,000 --> 00:22:01,370
+ noise here with a very big k sorry everyone gets the same answer so maybe something in between like five
+
+98
+00:22:01,370 --> 00:22:15,120
+ often works you'll try different k's in the lab later so k and n doesn't really learn anything in fit it just
+
+99
+00:22:15,920 --> 00:22:27,010
+ remembers the training data all the work happens at prediction time so it's slow on big data and it needs
+
+100
+00:22:27,010 --> 00:22:45,950
+ scale data which we will see pretty soon to drink some coffee lost my voice today okay so which model
+
+101
+00:22:45,950 --> 00:22:55,350
+ should i should i use the honest answer here uh you try a few and compare them on validation data is the
+
+102
+00:22:55,350 --> 00:23:05,480
+ best but some rules of thumb start simple maybe with linear or logistic regression it's fast and gives
+
+103
+00:23:05,480 --> 00:23:15,850
+ you a baseline basically and if you need to explain decisions a tree is great k and n is a nice idea but
+
+104
+00:23:15,850 --> 00:23:27,400
+ really the best for big data and their networks which we'll also see later this week shines with basically
+
+105
+00:23:27,400 --> 00:23:37,770
+ images or sound or text but are often overkill for small table so a more complicated model is not
+
+106
+00:23:37,770 --> 00:23:53,480
+ automatically better okay we also have clustering with k now unsupervised learning k means the most
+
+107
+00:23:53,480 --> 00:24:11,170
+ common clustering method here there is not at all i mean the chart shows the web shop customers by number of
+
+108
+00:24:11,170 --> 00:24:26,330
+ orders and average order value uh we split into three groups by k k means uh and nobody told the model
+
+109
+00:24:26,330 --> 00:24:35,060
+ these groups exists actually so how does this work you choose k the number of groups the algorithm drops
+
+110
+00:24:35,060 --> 00:24:47,660
+ the k center points at random and each customer joins the nearest center then each center moves to the middle
+
+111
+00:24:47,660 --> 00:25:00,270
+ of its group customers switch to whichever center is now the nearest the centers move again and so on until
+
+112
+00:25:00,270 --> 00:25:14,290
+ nothing changes then a human like you and me looks at the groups and gives them meaning like here blue customers
+
+113
+00:25:14,290 --> 00:25:27,200
+ with a few for example and maybe orange frequent buyers green and so on and so on so our web shop
+
+114
+00:25:27,200 --> 00:25:36,770
+ essentially can could send different offers to each group tricky part here is choosing the k
+
+115
+00:25:37,760 --> 00:25:47,150
+ the algorithm will happily find three groups or seven or whatever you ask for whether the group makes
+
+116
+00:25:47,150 --> 00:26:11,460
+ sense is up to you honestly scaling one last thing here and this trips up many people look at the three
+
+117
+00:26:11,460 --> 00:26:28,850
+ customers who is similar to a b differs by 10 orders which is huge three times as many orders c differs by 500 kronor but
+
+118
+00:26:28,850 --> 00:26:49,870
+ if the model just measures distance in numbers 500 it's much bigger than 10 so it thinks b is closer to a than c is so
+
+119
+00:26:49,870 --> 00:27:10,420
+ the kronor column dominates just because its numbers are bigger so the fix here is scaling a standard scaler
+
+120
+00:27:11,380 --> 00:27:22,650
+ changes changes every feature so it has mean zero and a similar spread then 10 orders and 500 kronor are
+
+121
+00:27:22,650 --> 00:27:35,640
+ compared fairly actually so models that measure distance basically need it so k and n or k means and also
+
+122
+00:27:35,640 --> 00:27:47,930
+ neural networks and trees don't care i mean because they just ask is it more than this or one feature at a time
+
+123
+00:27:47,930 --> 00:28:02,600
+ basically linear and logistic regression mostly don't need it so it can help them train actually so if i sum it up
+
+124
+00:28:04,040 --> 00:28:08,550
+ get underscore dummies turns text into
+
+125
+00:28:09,270 --> 00:28:14,310
+ one zero and one columns train one part
+
+126
+00:28:15,820 --> 00:28:21,620
+ tests on the data model has never seen of course validation data to choose
+
+127
+00:28:22,380 --> 00:28:33,600
+ test test the test data once at the end of course logistic regression gives probabilities trees ask yes
+
+128
+00:28:33,600 --> 00:28:41,320
+ or no questions k and n ask the nearest neighbor and k means find groups without labels
+
+129
+00:28:42,990 --> 00:29:01,040
+ scale features for distance based model okay so small lecture lecture today i'm gonna give you lab
+
+130
+00:29:01,520 --> 00:29:11,260
+ you can try this stuff out i'm gonna give you some something to do of course and i mean if you have
+
+131
+00:29:11,260 --> 00:29:14,060
+ questions you can of course ask me any questions you might have
+
+132
+00:29:15,320 --> 00:29:42,210
+ during the day like you did yesterday okay i'm gonna send out the new pdf for you guys and if you need
+
+133
+00:29:42,210 --> 00:29:48,050
+ some time to work on yesterday's lab you can do that as well i'm gonna give you some time to work on the labs
+
+134
+00:29:48,050 --> 00:29:56,370
+ don't worry even if it feels overwhelming sometimes we we teachers send you out a lot of labs sometimes
+
+135
+00:29:56,990 --> 00:30:22,170
+ but we'll give you some time to work on it do you have any questions no okay go grab some coffee
+
+136
+00:30:22,170 --> 00:30:33,630
+ take some break and i'll upload the lab for you okay uh someone said something here let me see no
+
+137
+00:30:33,630 --> 00:30:47,350
+ question on my hand but it was just uh and see where is my glasses but it was just canon that was a bit
+
+138
+00:30:47,350 --> 00:31:06,510
+ harder to mutually understand yeah i mean it let's just say to explain this a little bit more imagine
+
+139
+00:31:06,510 --> 00:31:17,090
+ you move to a new street and want to guess if you like the local pizza plates for example you ask your
+
+140
+00:31:17,090 --> 00:31:24,560
+ five nearest neighbors if four of them like it you will guess that you will like it too and that's
+
+141
+00:31:24,560 --> 00:31:53,120
+ basically knm with k equals five i mean you can always send us a message uh if you want yeah i mean
+
+142
+00:31:53,120 --> 00:32:00,130
+ it's not harder than that but um if you have any other questions uh yeah pizza compatibility ratio
+
+143
+00:32:00,130 --> 00:32:05,360
+ yeah yeah if you have any questions you can always write them to me or aladdin as well he knows this
+
+144
+00:32:05,360 --> 00:32:16,130
+ stuff as well uh you can take some break take 10 minutes and maybe go grab some fresh air and coffee
+
+145
+00:32:16,130 --> 00:32:20,790
+ and come back and i'll upload the lab for you can leave the meeting if you want
+

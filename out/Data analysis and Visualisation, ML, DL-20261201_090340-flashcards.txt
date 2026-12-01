@@ -1,0 +1,47 @@
+What is the main difference between supervised and unsupervised learning?;Supervised learning uses labeled data to predict outcomes, while unsupervised learning finds hidden patterns in unlabeled data.
+
+What are the two main types of supervised learning problems?;The two main types are regression, which predicts numerical values, and classification, which predicts categorical labels.
+
+What is regression analysis used for in machine learning?;Regression is used to predict continuous numerical values by learning relationships between input features and output labels.
+
+What is classification in machine learning?;Classification is a type of supervised learning where the goal is to predict discrete categories or classes for given input data.
+
+What are features and labels in machine learning?;Features (x) are the input variables used to make predictions, while labels (y) are the target values we want to predict.
+
+Why can't text data be directly used in machine learning models?;Text data cannot be directly used because models only understand numerical inputs, not categorical text strings.
+
+What is one-hot encoding and why is it used?;One-hot encoding converts categorical text data into binary columns (0 or 1) so that models can process them numerically without introducing artificial ordering.
+
+What is overfitting in machine learning?;Overfitting occurs when a model learns the training data too well, including noise and outliers, leading to poor performance on new, unseen data.
+
+What are the three main data splits used in machine learning?;The three splits are training data (for model learning), validation data (for comparing models), and test data (for final performance evaluation).
+
+What is the purpose of validation data in machine learning?;Validation data is used to compare different models or settings during development without affecting the final test performance.
+
+What is clustering in unsupervised learning?;Clustering is a method that groups similar data points together based on their features without predefined categories or labels.
+
+How does K-means clustering work?;K-means starts by placing k random center points, assigns each data point to its nearest center, moves centers to group averages, and repeats until convergence.
+
+What are the key requirements for model evaluation in machine learning?;Models must be evaluated on unseen test data after training, with proper data splitting to avoid overfitting and ensure realistic performance estimates.
+
+What is the role of data scaling in machine learning?;Data scaling ensures that features with different ranges don't disproportionately influence distance-based algorithms like KNN or KMeans.
+
+Which machine learning models require feature scaling?;Distance-based models such as KNN, KMeans, and neural networks typically require scaling, while tree-based models generally do not.
+
+What are some common classification algorithms mentioned in the lecture?;Common classification algorithms include logistic regression, decision trees, and K-nearest neighbors (KNN).
+
+How should you approach model selection in machine learning?;Start with simple models like linear/logistic regression to establish a baseline, then add complexity only if needed based on validation performance.
+
+What is the main advantage of using decision trees in machine learning?;Decision trees are easy to interpret and explain decisions to stakeholders, making them useful for business applications where transparency is important.
+
+What is the difference between logistic regression and linear regression?;Logistic regression is used for classification problems and outputs probabilities, while linear regression is used for predicting continuous values.
+
+Why is stratified splitting important in classification tasks?;Stratified splitting ensures that each class is proportionally represented in both training and test sets, especially important when dealing with imbalanced datasets.
+
+What are the three main types of machine learning problems discussed in the lecture?;The three main types are regression (predicting numerical values), classification (predicting categories), and clustering (finding groups without labels).
+
+What is the purpose of train/test/validation splits in machine learning?;These splits help prevent overfitting by ensuring models are trained on one set, tuned on another, and evaluated on a final unseen set.
+
+What is the main benefit of using KNN for classification?;KNN is simple to understand and implement, works well with small datasets, and makes predictions based on similarity to training examples.
+
+How does one-hot encoding solve the problem of categorical data in machine learning?;It converts categories into binary columns so that models can process them numerically without assuming artificial ordering between categories.

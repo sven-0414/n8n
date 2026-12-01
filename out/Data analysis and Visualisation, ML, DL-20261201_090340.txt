@@ -1,0 +1,145 @@
+all right thank you okay welcome back as you can see in front of you today's topic is a regression
+classification and clustering basically three kinds of questions a model can answer it says here
+uh as always uh this morning is also theory so no code along so you don't need your you don't need
+to code along with me after lunch or after this lecture actually uh you're gonna write code yourself
+of course if something is unclear just stop and ask me so if you wonder about it then someone else
+does too so goals today's goals yesterday we met the big ideas and hopefully you train the model
+with one feature for example area today we go deeper into three kinds of tasks so regression
+classification and clustering we also see how to you i mean how to use many features at once
+basically how to handle text columns like the district and why we must always hide part of the
+data from the model then three classification models one way of finding groups without labels and why
+scaling also matters a little recap from yesterday so what is machine learning well machine learning
+equals learning rules from example i would say so feature x are used to predict the label y
+if you remember that we also talked about supervised supervised learning with answers of course regressions
+equals a number and classifications classification equals a category then we have unsupervised learning
+basically find groups or odd examples also looked into a little bit of psychic learn we talked about
+create fit and predict so basically all models are wrong some are useful so i will start the day with one
+question to the class here so you can answer in the chat as usual my first question is what is the difference
+between uh let me just write the question what is the difference between a feature and the label what
+is the difference between a feature and a label yeah basically input output yeah so basically yeah you guys
+are right a feature x for example is information we use to predict and the label is the answer we want to
+predict another question is if i say guess the number of visitors tomorrow is that regression or classification
+you're pretty fast yeah it is regression the answer is a number that's correct okay last question then do
+let me see maybe i can write it to what do uh fit and predict it's a little bit harder maybe
+yeah there so fit equals the model learns from x and y and predict equals
+the model gives uh model gives uh model gives answers for new x all right there is the questions okay regressions okay so yesterday's model used only the area if you remember that but the price depends on more i mean the district the balcony the distance to the center
+of the center the year it was built linear regression can use all of them at once it learns one coefficient
+of coefficient per feature and these are roughly the numbers you will get in the lab so each square
+meter adds about 48 000 a balcony adds about 146 000 and every kilometer from the center takes away
+about 109 so notice the area coefficient changed from 38 000 yesterday to 48 000 now why well because now the model
+knows about the distance too so big apartments are often further out so yesterday the area had to
+explain that as well and when we add features the model can separate the effects with more useful features the model
+uh usually uh usually get better with something called useless features and it can get worse actually
+uh choosing features is a big part of the job models i mean models only understand numbers but district
+is text i mean you have centrum luthagen savia so what do we do here uh i mean the standard trick is called
+one hot encoding so for each district we make a new column with zero or one an apartment in in in in the center
+center gets one in the centrum column and zero everywhere else in pandas it's one line like get underscore dummies
+so why not just number them i mean centrum one luthagen two savya three because the model thinks savya is
+three times centrum or luthagen is between them so the number would invent an order that doesn't exist which
+would be crazy so the exception here if the if the categories really have an order like small medium large
+then one two three can make sense so if i ask another question to the class here you have a column pain
+payment and that has three values it has card swish or invoice so how many new columns does get underscore
+dummies make you can answer in the chat if you want so the column payment has three values it has card swish
+and invoice how many columns does a get underscore dummies make and the correct answer is three yes
+payment card payment swish payment invoice for example and this is very important never trust never never
+never test on the training data i mean this is one of the most important rules in machine learning
+so imagine a teacher who gives students the exam questions to practice on with answers and then
+gives gives them the exactly the same exam everyone would get maximum points on that exam
+does that prove that they have learned no they might just have memorized the answers and models can do the
+same thing memorizing the training data so we always we must always hide the part uh always hide part of the data
+at least so we train on the training data usually around 80 percent and the tests on the 20 percent the model has
+basically never seen and that's like the real world the the the model will meet apartments it has never seen so if a model is
+great on training uh training uh training data but bad on the test data it has basically memorized instead of
+learned and that's what's called overfitting and that's a bigger topic later this week maybe encode
+it's one function train underscore test underscore split you give it x and y and get four things back x and y for
+training and x and y for testing test size uh 0.2 means 20 percent for testing and the rows are picked at random
+actually and then we also have random underscore state and random is a problem when you want everyone in in
+the class to get the same numbers example with the fixed random underscore state the split is the same
+every time so the number 42 is just tradition from a science science fiction book any number works actually
+and this stratify is for classification in the churn data only about 17 percent of the customers left if we were
+unlucky the test set gets almost none of them so stratify equals y make sure both parts have
+the same share of the churners training validation and tests and one more step here often you try many
+models linear regression a tree maybe a neural network with different settings of course so how do you choose
+if you choose by looking at the test data you're slowly training on the test data yourself so by picking
+whatever happens to work on it basically so in a serious project there are three parts you have
+training data to learn and then you have developed validation data to compare the model and choose settings
+and then also the test data which you use only once at the very end to report basically how good the final model is
+so so so think of it like this the training data is the textbook the validation data is the practice exam
+and the test data is the real exam later maybe this week we'll see something called cross validation
+a smart way to get a validation score without throwing throwing away a data now classification simplest model
+is logistic regression yes it's called regression it's used for classification maybe you can blame the
+ones who actually came up with this that is actually true so instead of price it gives a probability
+so for each customer how likely are they to stay and how likely are they to leave the two always add up to one
+basically then we use something called threshold normally 0.5 if the probability of leaving is more than 50
+then the prediction is leaves okay he's leaving the probability is often more useful than yes or no so
+the web shop can for example sort its customers by risk and call the maybe call the top 50 even if even if
+none of them is about above 50 percent so logistic regression is fast works well on many problems and easy to
+explain because because like linear regression it learns one weight per feature so it's a very good first
+model to try okay let's if i if i'm gonna uh ask another question so let's just say customer has 45
+probability of leaving so what does the model predict is that useful information for the web shop because
+customer has 45 probability of leaving does the model actually predict well it will probably predict
+that the customer is staying but it is below 0.5 but 45 is a high risk so the web shop might still send
+that customer an offer classification decision tree yeah the second model is decision tree it's basically a
+flow chart of yes or no questions like the game 20 questions if you remember that the tree learns which
+questions split the data best so in the churn data the first question it picks is has it been more than
+about 185 days since the customer's last order if the answer is yes they probably left if no it asks more
+questions how many orders last year and so on and so on so at the end of each branch is an answer
+and the big advantage here you can you can actually read it you can show it to the boss and explain
+exactly why a customer was flagged for example and that's actually matters a lot in real life
+and the big risk i would say a tree that's allowed to grow grow deep keeps asking questions until it has
+memorized every customer so we can actually limit the depth here with max depth and we're going to come
+back to max depth on evaluation day later maybe and then we also have classification key nearest
+neighbors so the third model is the simplest idea of all it's usually called key nearest neighbors or key
+k and n to make a prediction for a new customer find the k customers in the training data that are most similar
+to them and similar means close here so similar numbers of orders similar days since the last order and
+so on and so on then we let them vote if four of the five nearest customers left we predict he left i mean leaves
+k is the number you choose and with k equals one you copy your single nearest neighbor very sensitive to
+noise here with a very big k sorry everyone gets the same answer so maybe something in between like five
+often works you'll try different k's in the lab later so k and n doesn't really learn anything in fit it just
+remembers the training data all the work happens at prediction time so it's slow on big data and it needs
+scale data which we will see pretty soon to drink some coffee lost my voice today okay so which model
+should i should i use the honest answer here uh you try a few and compare them on validation data is the
+best but some rules of thumb start simple maybe with linear or logistic regression it's fast and gives
+you a baseline basically and if you need to explain decisions a tree is great k and n is a nice idea but
+really the best for big data and their networks which we'll also see later this week shines with basically
+images or sound or text but are often overkill for small table so a more complicated model is not
+automatically better okay we also have clustering with k now unsupervised learning k means the most
+common clustering method here there is not at all i mean the chart shows the web shop customers by number of
+orders and average order value uh we split into three groups by k k means uh and nobody told the model
+these groups exists actually so how does this work you choose k the number of groups the algorithm drops
+the k center points at random and each customer joins the nearest center then each center moves to the middle
+of its group customers switch to whichever center is now the nearest the centers move again and so on until
+nothing changes then a human like you and me looks at the groups and gives them meaning like here blue customers
+with a few for example and maybe orange frequent buyers green and so on and so on so our web shop
+essentially can could send different offers to each group tricky part here is choosing the k
+the algorithm will happily find three groups or seven or whatever you ask for whether the group makes
+sense is up to you honestly scaling one last thing here and this trips up many people look at the three
+customers who is similar to a b differs by 10 orders which is huge three times as many orders c differs by 500 kronor but
+if the model just measures distance in numbers 500 it's much bigger than 10 so it thinks b is closer to a than c is so
+the kronor column dominates just because its numbers are bigger so the fix here is scaling a standard scaler
+changes changes every feature so it has mean zero and a similar spread then 10 orders and 500 kronor are
+compared fairly actually so models that measure distance basically need it so k and n or k means and also
+neural networks and trees don't care i mean because they just ask is it more than this or one feature at a time
+basically linear and logistic regression mostly don't need it so it can help them train actually so if i sum it up
+get underscore dummies turns text into
+one zero and one columns train one part
+tests on the data model has never seen of course validation data to choose
+test test the test data once at the end of course logistic regression gives probabilities trees ask yes
+or no questions k and n ask the nearest neighbor and k means find groups without labels
+scale features for distance based model okay so small lecture lecture today i'm gonna give you lab
+you can try this stuff out i'm gonna give you some something to do of course and i mean if you have
+questions you can of course ask me any questions you might have
+during the day like you did yesterday okay i'm gonna send out the new pdf for you guys and if you need
+some time to work on yesterday's lab you can do that as well i'm gonna give you some time to work on the labs
+don't worry even if it feels overwhelming sometimes we we teachers send you out a lot of labs sometimes
+but we'll give you some time to work on it do you have any questions no okay go grab some coffee
+take some break and i'll upload the lab for you okay uh someone said something here let me see no
+question on my hand but it was just uh and see where is my glasses but it was just canon that was a bit
+harder to mutually understand yeah i mean it let's just say to explain this a little bit more imagine
+you move to a new street and want to guess if you like the local pizza plates for example you ask your
+five nearest neighbors if four of them like it you will guess that you will like it too and that's
+basically knm with k equals five i mean you can always send us a message uh if you want yeah i mean
+it's not harder than that but um if you have any other questions uh yeah pizza compatibility ratio
+yeah yeah if you have any questions you can always write them to me or aladdin as well he knows this
+stuff as well uh you can take some break take 10 minutes and maybe go grab some fresh air and coffee
+and come back and i'll upload the lab for you can leave the meeting if you want
