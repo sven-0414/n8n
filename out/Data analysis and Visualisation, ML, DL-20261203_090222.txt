@@ -1,0 +1,162 @@
+we're gonna we're gonna stay on the subject but talk about something else like neural networks
+so what's the difference between machine learning and neural nets let me see if i can share my screen
+hopefully understand a bit more yeah so it's actually inspired by oh sorry uh by the brain
+all right so the name well neural nets the name comes from the brain i mean your brain has billions
+of nerve cells neurons and so on and usually they are connected to each other if they don't then you
+might not be alive but each neuron receives a signal from others and if the signals together are strong
+enough uh well it will fire and pass the signal on in the 1950s i think it's some researchers had an
+idea of copying this but with numbers so an artificial neuron receives numbers and it combines them and
+passes the number on and it connects many of them in some something called layers and with that you gotta
+get you get a neural network but we have to be careful here with the brain comparison a neural net
+is maths basically so it's multiplication additions a lot of them honestly so it doesn't think it doesn't
+understand it doesn't know what a cat is it finds basically patterns in numbers so that's basically
+pretty important to remember when people talk about ai as if it were a person it's not one neuron if you look
+at one single neuron here said it gets three inputs about for example a customer uh 12 orders
+and this is the well 40 days since the last order and two support tickets okay so each input is multiply
+multiplied by multiplied by a weight the weight says how important that input is and also in which direction
+a negative weight for example on orders means more orders make the churn less likely so a positive weight
+rate on tickets means more complaints and make churn more likely as well so the neurons add adds basically
+everything up and it adds one more number called the bias it's basically kind of starting point and it passes the sum
+through the activation function and out comes the number here we have 0.81 percent which of course we can
+read as 81 percent in this case a risk a risk does it look familiar it's almost exactly like logistic regression
+from the other day and we talked about so one neuron with this activation is a logistic regression
+so the magic is in the weights basically and at the start they are random and training means i mean
+means finding the weights that give good answers uh we also have activation functions so the activation
+function decides what the neuron sends on and this is three you should recognize you're gonna see those
+later as well when you start coding but relu is uh the most common one inside networks it's it's pretty simple
+actually so if the number is negative output zero otherwise pass it on and that's it sigmoid sigmoid
+on the other hand squeezes any number in into a value between zero and one so it can be read as a probability
+and this is also good for yes or no output now softmax is for many classes so if the network must choose
+between the digits zero to nine softmax turn 10 numbers into 10 probabilities that add up to 100 percent
+of course so why do we need them i mean without an activation function a network of many layers is mathematically the same as
+one straight line so the activation function are what lets network
+learn basically layers so one neuron is limited so the power comes from connecting many in layers so the input
+layer has one neuron per feature four features or four and four inputs as well then we have something called the hidden layer
+so every neuron so every neuron is connected to every neuron in the next layer and each line in the picture
+is one weight and at the end we have the output layer that will give us the answer so why does this work well
+each layer finds patterns in the layer before so for example in an image recognition the first layer might learn
+and to find for example to find for example edges the next combines the edges into shapes like circles
+or corners or whatever and the next combines maybe a shape into an eye or a wheel or a banana or whatever it could be
+so nobody actually programs that this happens in training so deep learning simply means networks with many
+hidden layers small networks like we have here are one or two hidden layers image models can actually have
+hundreds and large language models probably have billions of weight in scikit-learn this kind of network is called mlp so basically means a multi-layer
+perception or perceptron how does a network actually learn so you can see it as a loop so the first one is
+take some training example and make a guess with uh the current weights at the start the weights are
+basically random so the guests are pretty terrible not that good two measure how wrong the guesses were and that's the loss
+one number the bigger the worse three for every single weight figure out whether it should go or down a little to make the loss smaller
+maybe nudge it a little bit uh the method here uh well this calculates this calculation is called backpropagation
+and four we repeat thousands of times if you want gradient descent well uh the method for nudging uh manipulating the weights
+is called gradient descent so imagine this you're on a mountain in a thick fog and you want to get down to the valley
+you can't see anything but you can feel the ground under your feet which way slopes down i mean take a small
+step that way feel again step again eventually you will reach the bottom in the network the height is the loss
+here so the position is the value of all the weights and the valley that we talked about is where the loss is low
+so good weights basically so gradient is just the mathematical world word sorry for the slope and the
+size of each step is called the learning rate if it's too big you jump over the valley and bounce around
+and if it's too small you need forever to get down basically and one more thing uh you might end up in
+a small hollow instead of the deepest valley and that's why networks with different random starts can give
+slightly different results you see that with uh usually with random underscore state so what does the network
+see if the stuff you see in front of you is basically handwritten digits and this is also built into scikit-learn
+and it's actually 1800 small images and each image is eight by eight pixels and each pixel is a number for
+how dark it is so each image is 64 numbers 64 well basically means 64 features uh the network has
+64 inputs some hidden neurons and 10 outputs one for each digit of course and the output with the highest
+probability is the guess so nobody tells the network that seven has an horizontal horizontal line at the top
+and diagonal line down basically it only gets gets the pixels and the right answers and it actually finds
+the patterns itself and that's basically learn the rules from example idea in its purest form you get
+about 98 percent right i mean real systems like the ones that read postal codes or bank check or whatever using
+exactly this idea with bigger images and bigger networks of course here is how little code it takes same pattern
+as always create fit predict uh hidden underscore layer underscore sizes decides the shape of the network so
+in this case it's 50 with sorry with the comma uh means the comma means one hidden layer with 50 neurons and then so if we had
+150 means two hidden layers with 150 neurons so the input and output layers are added automatically
+actually from your data max eater equals 1000 here it says is basically the maximum number of epochs
+so if the network hasn't finished learning when it hits that number you get something called the
+you get something called "converence warning" then you can raise the max underscore here if i remember it
+iter max underscore iter iteration basically and here it says also the random underscore state equals 42 here it says
+as before i mean it makes the random starting weights basically the same every time so we all get the same result
+scaling is a must i mean scaling uh from clustering uh so it's it's it's important but for neural network
+it's actually optional so if one feature is in hundreds of kronor and another goes from for example zero to six
+the weights have to work on completely different scales and gradient descent actually struggles here
+uh so this actually comes from the churn data so the same accuracy both times which is why accuracy is dangerous
+the scale network finds twice as many of the customer basically who leave so for the digits we simply divide
+by 16 the largest picture value so all pixels go from zero to one tables the neat way is basically the pipeline
+so make underscore pipeline with the standard scaler and then the model the pipeline behaves like a single model
+with the fit and predict like we said and it scales the data correctly for both training
+and testing so it's a good practice for every model that needs scaling and networks also overfit i mean
+neural networks have many weights our small digit network has maybe over let's just say 3000
+uh that gives them a big capacity to memorize so overfitting here is actually pretty real risk here
+in the lab later you will compare networks of different sizes you will see that going from
+for example 5 to 20 neurons sometimes helps a lot but going from one layer to one layer of 100 to
+two layers of 100 and 50 doesn't help at all bigger bigger bigger here isn't automatically better okay
+so what helps i mean i have i've been in in a real world situation with this as well working with this
+couple years ago and what usually helps back then to get better accuracy is we added more data and sometimes
+maybe a smaller network or maybe stopping the training a little bit earlier so you're gonna find that sweet spot
+basically i thought someone has questions so in scikit-learn early underscored stopping equals true
+it keeps part of the training data aside as validation data instead and stops when the validation
+scores stops improving there's also a setting called alpha that punishes large weights and the main check
+is the same as for every model compare the score on training data with the score on the test test data
+sorry i mean in the real world let's look at deep learning in the real world here or our mlp
+is the simplest kind of network so real deep learning uses special network designs for different kinds of data
+so for images we have something called cnn convolutional neural networks they look at small patches of the image
+at the time which for example you have stuff like face unlock medical image analysis or maybe even self-driving cars
+for text we have something called transformers and that's actually the t in chat gpt
+and a generative pre-trained transformer gpt and the same idea also works well for sound and many other
+things now by by now i mean what's what's haven't we touched yet and these models are pretty huge i mean
+they're big large language models have billions of weights and trained on enormous amounts of text and
+thousands of graphic cards for weeks probably that's why only a few companies can train them from scratch
+and the libraries for these are something called pytorch and tensorflow with keras and it's not scikit-learn
+but the idea you learn today i mean neuron weights layers loss gradient descent epochs are basically the same
+so let me see if i can sort of know here you have tensorflow is their official uh website and you can use
+as this with keras and this is basically uh yeah this is just some example code but you can run this
+and run quick start uh it's opening in google collab oh okay got it maybe you can look into that but you
+have a lot of tutorials uh you can either do it with this uh library or as i used to do it was with keras
+which i think is a little bit easier and we can see here we can actually see they have yeah much better
+names to be honest and here we can see our uh layers basically hidden layers and all of that
+here's the relu remember that here's epochs they have 10 10 epochs here and in this case they are
+running convolutional you look into that and you guys have time okay whack and also you have pytorch
+you can just google for pytorch i think pytorch which is most popular one today okay so when to
+not use a neural network well neonets are powerful but they are not always the right tool on small tables
+basically of data like apartments or churn data and simpler models are often just as good and sometimes better i mean
+so you don't actually need to invent the wheel again i mean if you must explain decisions for
+example why a loan was rejected a network is basically a black box thousands of weights don't give a human
+readable reason and networks need more tuning for example i mean the size the scaling the number of epochs for example
+and where they actually shine the neural nets is basically images sound text
+and very very large data sets and that's actually where nothing else come close
+so the professional approach here is basically start simple and only go to a neural net if the data and
+the problem basically call for it we'll talk a little bit more about this now i'm gonna send you videos like i did the other days i mean this subject is pretty big
+uh you will need a lot of time uh just uh deep diving on this honestly
+uh but i'm gonna give you some time to uh learn the theory here uh creating a model uh creating a neural net
+is i will not say it's the easy part it's not it's the fun part if you ask me uh and this hangs on what computer you guys have
+because this will take a lot of computing power i see people use this in the cloud when you need to train
+a bigger model then you might need better hardware or you can sometimes rent from the cloud
+or build one yourself it depends uh when you're gonna see this in the real world well if you well if you're working on on a unique
+uh a unique project that isn't out there then you might need to train uh yourself which i did back
+in the days remember i was in a project uh it's actually it was actually finding parasites in
+microscopic pictures basically so in that case we actually used uh image recognition because we only needed to know
+where the parasites were where the parasites were in the stool so uh yeah it was back and forth for a couple of months
+testing and trying and playing around uh until we managed to get it working properly so this is going to be a lot of trial and error
+so i'm going to give you of course a couple of labs but i'm also going to give you some
+theory so you can try to if you haven't seen this before then this might be a bit overwhelming
+so i think the theory here is pretty important before you start coding anything uh the codes are pretty
+straightforward i mean you can just be straightforward i mean you can just write a script and
+have your computer recognize if if a picture is a cat or dog i mean it's it's not that hard to do
+there is plenty on on the web as well you can even ask
+the chat gpt or whatever you're using he's going to give you
+um a small piece of code usually it's keras library and that's easy to install as well it's just a pip install
+so of course this is already tested so you can try out the the tested scripts out there if you want
+um i would recommend doing that if this is what you are interested in i'm going to show you something
+else but i'll send it as a video instead okay do you have any questions yes odian yes it was uh
+basically just the thing i wanted to ask about in chat i was just wondering um the like term
+random state just seemed a bit like contradictory because like if we specified a number it seems like
+it'll always be the same thing but maybe it's not something to worry about that much i guess
+yeah but the random state it fixes basically the randomness so you get the same result every time
+you run the code so the number itself doesn't actually matter okay any other questions oh so
+this was crystal crystal clear as well i mean this week is just a start we will do much more than this
+later but focus on the theory here i know it's a lot the labs isn't that important i would i would
+focus more on the theory and try to understand this instead of doing any labs but if you understand it
+and you want to have a challenge then there is gonna be labs for you of course i'm gonna send some
+let me see if i can find it here there is pretty good i used to watch back in the days find it it's a
+youtube uh channel i'm looking for a youtube channel here so hard to find there it is i can show it to you
+the sound okay so yeah it's a channel uh you see it's a lot of videos actually i don't know if you're
+gonna the time to see them all i would say look till let me see that's important so i mean they are not
+long so they're quite uh i think everything is important but at least to back propagation is should be
+fine so 30 videos yeah you see it's it's quite old nine years ago but it's still uh pretty good i'll send
+this in the chat as well do you have any questions

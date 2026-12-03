@@ -1,0 +1,19 @@
+What is the basic structure of a neural network?;A neural network consists of layers of interconnected artificial neurons that process information through mathematical operations like multiplication and addition.
+
+How do neurons in a neural network operate?;Each neuron receives multiple inputs, multiplies them by weights, adds a bias, and applies an activation function to produce an output.
+
+What role do activation functions play in neural networks?;Activation functions introduce non-linearity into the network, enabling it to learn complex patterns that would be impossible with only linear operations.
+
+What is backpropagation used for in training neural networks?;Backpropagation calculates the gradient of the loss function with respect to each weight by applying the chain rule, allowing weights to be updated via gradient descent.
+
+Why is data scaling important for neural networks?;Neural networks are sensitive to input scales, and proper scaling ensures that all features contribute equally to learning and improves convergence speed.
+
+What are the main components of a neural network's architecture?;A neural network has an input layer, one or more hidden layers, and an output layer, with each neuron connected to neurons in the next layer.
+
+How does gradient descent work in training neural networks?;Gradient descent adjusts weights iteratively in the direction opposite to the gradient of the loss function, using a learning rate to determine step size.
+
+What is overfitting in neural networks and how can it be prevented?;Overfitting occurs when a network memorizes training data instead of learning generalizable patterns; it can be mitigated through regularization, early stopping, and reducing model complexity.
+
+What are the limitations of using neural networks?;Neural networks require large amounts of data, significant computational resources, and are often not interpretable, making them unsuitable for small datasets or applications requiring explainable decisions.
+
+What is the difference between a sigmoid and ReLU activation function?;The sigmoid function maps inputs to values between 0 and 1, commonly used in binary classification, while ReLU outputs the input if positive or zero otherwise, often used in hidden layers due to its simplicity.

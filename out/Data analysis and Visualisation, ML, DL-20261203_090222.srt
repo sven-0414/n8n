@@ -1,0 +1,648 @@
+1
+00:00:02,850 --> 00:00:11,970
+ we're gonna we're gonna stay on the subject but talk about something else like neural networks
+
+2
+00:00:11,970 --> 00:00:19,400
+ so what's the difference between machine learning and neural nets let me see if i can share my screen
+
+3
+00:00:20,290 --> 00:00:35,010
+ hopefully understand a bit more yeah so it's actually inspired by oh sorry uh by the brain
+
+4
+00:00:38,620 --> 00:00:53,630
+ all right so the name well neural nets the name comes from the brain i mean your brain has billions
+
+5
+00:00:53,630 --> 00:01:04,070
+ of nerve cells neurons and so on and usually they are connected to each other if they don't then you
+
+6
+00:01:04,070 --> 00:01:16,780
+ might not be alive but each neuron receives a signal from others and if the signals together are strong
+
+7
+00:01:16,780 --> 00:01:29,200
+ enough uh well it will fire and pass the signal on in the 1950s i think it's some researchers had an
+
+8
+00:01:29,200 --> 00:01:46,850
+ idea of copying this but with numbers so an artificial neuron receives numbers and it combines them and
+
+9
+00:01:46,850 --> 00:01:58,570
+ passes the number on and it connects many of them in some something called layers and with that you gotta
+
+10
+00:01:58,570 --> 00:02:09,290
+ get you get a neural network but we have to be careful here with the brain comparison a neural net
+
+11
+00:02:09,290 --> 00:02:18,350
+ is maths basically so it's multiplication additions a lot of them honestly so it doesn't think it doesn't
+
+12
+00:02:18,350 --> 00:02:30,880
+ understand it doesn't know what a cat is it finds basically patterns in numbers so that's basically
+
+13
+00:02:30,880 --> 00:02:43,740
+ pretty important to remember when people talk about ai as if it were a person it's not one neuron if you look
+
+14
+00:02:43,740 --> 00:02:58,080
+ at one single neuron here said it gets three inputs about for example a customer uh 12 orders
+
+15
+00:02:58,080 --> 00:03:11,540
+ and this is the well 40 days since the last order and two support tickets okay so each input is multiply
+
+16
+00:03:11,540 --> 00:03:23,230
+ multiplied by multiplied by a weight the weight says how important that input is and also in which direction
+
+17
+00:03:23,230 --> 00:03:41,030
+ a negative weight for example on orders means more orders make the churn less likely so a positive weight
+
+18
+00:03:41,030 --> 00:03:54,520
+ rate on tickets means more complaints and make churn more likely as well so the neurons add adds basically
+
+19
+00:03:54,520 --> 00:04:09,300
+ everything up and it adds one more number called the bias it's basically kind of starting point and it passes the sum
+
+20
+00:04:09,300 --> 00:04:22,760
+ through the activation function and out comes the number here we have 0.81 percent which of course we can
+
+21
+00:04:22,760 --> 00:04:41,360
+ read as 81 percent in this case a risk a risk does it look familiar it's almost exactly like logistic regression
+
+22
+00:04:41,360 --> 00:04:55,490
+ from the other day and we talked about so one neuron with this activation is a logistic regression
+
+23
+00:04:55,490 --> 00:05:06,180
+ so the magic is in the weights basically and at the start they are random and training means i mean
+
+24
+00:05:06,910 --> 00:05:19,450
+ means finding the weights that give good answers uh we also have activation functions so the activation
+
+25
+00:05:19,450 --> 00:05:29,390
+ function decides what the neuron sends on and this is three you should recognize you're gonna see those
+
+26
+00:05:29,390 --> 00:05:42,610
+ later as well when you start coding but relu is uh the most common one inside networks it's it's pretty simple
+
+27
+00:05:42,610 --> 00:05:53,530
+ actually so if the number is negative output zero otherwise pass it on and that's it sigmoid sigmoid
+
+28
+00:05:53,530 --> 00:06:04,830
+ on the other hand squeezes any number in into a value between zero and one so it can be read as a probability
+
+29
+00:06:04,830 --> 00:06:19,320
+ and this is also good for yes or no output now softmax is for many classes so if the network must choose
+
+30
+00:06:19,320 --> 00:06:31,800
+ between the digits zero to nine softmax turn 10 numbers into 10 probabilities that add up to 100 percent
+
+31
+00:06:31,800 --> 00:06:47,740
+ of course so why do we need them i mean without an activation function a network of many layers is mathematically the same as
+
+32
+00:06:47,740 --> 00:06:55,070
+ one straight line so the activation function are what lets network
+
+33
+00:06:58,800 --> 00:07:16,420
+ learn basically layers so one neuron is limited so the power comes from connecting many in layers so the input
+
+34
+00:07:16,420 --> 00:07:29,030
+ layer has one neuron per feature four features or four and four inputs as well then we have something called the hidden layer
+
+35
+00:07:31,680 --> 00:07:44,340
+ so every neuron so every neuron is connected to every neuron in the next layer and each line in the picture
+
+36
+00:07:44,340 --> 00:07:58,690
+ is one weight and at the end we have the output layer that will give us the answer so why does this work well
+
+37
+00:07:58,690 --> 00:08:08,990
+ each layer finds patterns in the layer before so for example in an image recognition the first layer might learn
+
+38
+00:08:11,230 --> 00:08:21,750
+ and to find for example to find for example edges the next combines the edges into shapes like circles
+
+39
+00:08:21,750 --> 00:08:31,450
+ or corners or whatever and the next combines maybe a shape into an eye or a wheel or a banana or whatever it could be
+
+40
+00:08:31,450 --> 00:08:41,260
+ so nobody actually programs that this happens in training so deep learning simply means networks with many
+
+41
+00:08:41,260 --> 00:08:55,270
+ hidden layers small networks like we have here are one or two hidden layers image models can actually have
+
+42
+00:08:55,270 --> 00:09:14,110
+ hundreds and large language models probably have billions of weight in scikit-learn this kind of network is called mlp so basically means a multi-layer
+
+43
+00:09:15,760 --> 00:09:38,240
+ perception or perceptron how does a network actually learn so you can see it as a loop so the first one is
+
+44
+00:09:38,240 --> 00:09:50,720
+ take some training example and make a guess with uh the current weights at the start the weights are
+
+45
+00:09:50,720 --> 00:10:05,280
+ basically random so the guests are pretty terrible not that good two measure how wrong the guesses were and that's the loss
+
+46
+00:10:05,280 --> 00:10:22,390
+ one number the bigger the worse three for every single weight figure out whether it should go or down a little to make the loss smaller
+
+47
+00:10:22,390 --> 00:10:36,020
+ maybe nudge it a little bit uh the method here uh well this calculates this calculation is called backpropagation
+
+48
+00:10:36,540 --> 00:11:02,980
+ and four we repeat thousands of times if you want gradient descent well uh the method for nudging uh manipulating the weights
+
+49
+00:11:02,980 --> 00:11:15,820
+ is called gradient descent so imagine this you're on a mountain in a thick fog and you want to get down to the valley
+
+50
+00:11:15,820 --> 00:11:29,200
+ you can't see anything but you can feel the ground under your feet which way slopes down i mean take a small
+
+51
+00:11:29,200 --> 00:11:43,300
+ step that way feel again step again eventually you will reach the bottom in the network the height is the loss
+
+52
+00:11:43,300 --> 00:11:55,680
+ here so the position is the value of all the weights and the valley that we talked about is where the loss is low
+
+53
+00:11:55,680 --> 00:12:08,900
+ so good weights basically so gradient is just the mathematical world word sorry for the slope and the
+
+54
+00:12:08,900 --> 00:12:16,690
+ size of each step is called the learning rate if it's too big you jump over the valley and bounce around
+
+55
+00:12:16,690 --> 00:12:29,930
+ and if it's too small you need forever to get down basically and one more thing uh you might end up in
+
+56
+00:12:29,930 --> 00:12:38,210
+ a small hollow instead of the deepest valley and that's why networks with different random starts can give
+
+57
+00:12:38,210 --> 00:12:57,670
+ slightly different results you see that with uh usually with random underscore state so what does the network
+
+58
+00:12:57,670 --> 00:13:08,090
+ see if the stuff you see in front of you is basically handwritten digits and this is also built into scikit-learn
+
+59
+00:13:08,700 --> 00:13:20,410
+ and it's actually 1800 small images and each image is eight by eight pixels and each pixel is a number for
+
+60
+00:13:20,410 --> 00:13:33,030
+ how dark it is so each image is 64 numbers 64 well basically means 64 features uh the network has
+
+61
+00:13:33,030 --> 00:13:44,930
+ 64 inputs some hidden neurons and 10 outputs one for each digit of course and the output with the highest
+
+62
+00:13:44,930 --> 00:13:56,270
+ probability is the guess so nobody tells the network that seven has an horizontal horizontal line at the top
+
+63
+00:13:57,570 --> 00:14:10,420
+ and diagonal line down basically it only gets gets the pixels and the right answers and it actually finds
+
+64
+00:14:10,420 --> 00:14:24,680
+ the patterns itself and that's basically learn the rules from example idea in its purest form you get
+
+65
+00:14:24,680 --> 00:14:35,380
+ about 98 percent right i mean real systems like the ones that read postal codes or bank check or whatever using
+
+66
+00:14:35,380 --> 00:14:48,940
+ exactly this idea with bigger images and bigger networks of course here is how little code it takes same pattern
+
+67
+00:14:48,940 --> 00:15:01,350
+ as always create fit predict uh hidden underscore layer underscore sizes decides the shape of the network so
+
+68
+00:15:01,350 --> 00:15:24,040
+ in this case it's 50 with sorry with the comma uh means the comma means one hidden layer with 50 neurons and then so if we had
+
+69
+00:15:24,040 --> 00:15:35,990
+ 150 means two hidden layers with 150 neurons so the input and output layers are added automatically
+
+70
+00:15:35,990 --> 00:15:52,180
+ actually from your data max eater equals 1000 here it says is basically the maximum number of epochs
+
+71
+00:15:52,990 --> 00:16:02,730
+ so if the network hasn't finished learning when it hits that number you get something called the
+
+72
+00:16:02,730 --> 00:16:14,500
+ you get something called "converence warning" then you can raise the max underscore here if i remember it
+
+73
+00:16:15,410 --> 00:16:40,650
+ iter max underscore iter iteration basically and here it says also the random underscore state equals 42 here it says
+
+74
+00:16:41,150 --> 00:16:52,430
+ as before i mean it makes the random starting weights basically the same every time so we all get the same result
+
+75
+00:16:52,430 --> 00:17:11,410
+ scaling is a must i mean scaling uh from clustering uh so it's it's it's important but for neural network
+
+76
+00:17:11,410 --> 00:17:23,580
+ it's actually optional so if one feature is in hundreds of kronor and another goes from for example zero to six
+
+77
+00:17:24,780 --> 00:17:30,940
+ the weights have to work on completely different scales and gradient descent actually struggles here
+
+78
+00:17:30,940 --> 00:18:06,590
+ uh so this actually comes from the churn data so the same accuracy both times which is why accuracy is dangerous
+
+79
+00:18:06,590 --> 00:18:17,810
+ the scale network finds twice as many of the customer basically who leave so for the digits we simply divide
+
+80
+00:18:17,810 --> 00:18:28,660
+ by 16 the largest picture value so all pixels go from zero to one tables the neat way is basically the pipeline
+
+81
+00:18:28,660 --> 00:18:38,720
+ so make underscore pipeline with the standard scaler and then the model the pipeline behaves like a single model
+
+82
+00:18:38,720 --> 00:18:46,460
+ with the fit and predict like we said and it scales the data correctly for both training
+
+83
+00:18:46,460 --> 00:18:58,590
+ and testing so it's a good practice for every model that needs scaling and networks also overfit i mean
+
+84
+00:18:58,590 --> 00:19:05,720
+ neural networks have many weights our small digit network has maybe over let's just say 3000
+
+85
+00:19:07,830 --> 00:19:16,530
+ uh that gives them a big capacity to memorize so overfitting here is actually pretty real risk here
+
+86
+00:19:18,510 --> 00:19:27,740
+ in the lab later you will compare networks of different sizes you will see that going from
+
+87
+00:19:27,740 --> 00:19:41,220
+ for example 5 to 20 neurons sometimes helps a lot but going from one layer to one layer of 100 to
+
+88
+00:19:41,760 --> 00:19:52,320
+ two layers of 100 and 50 doesn't help at all bigger bigger bigger here isn't automatically better okay
+
+89
+00:19:52,960 --> 00:20:01,240
+ so what helps i mean i have i've been in in a real world situation with this as well working with this
+
+90
+00:20:01,240 --> 00:20:13,100
+ couple years ago and what usually helps back then to get better accuracy is we added more data and sometimes
+
+91
+00:20:13,100 --> 00:20:20,760
+ maybe a smaller network or maybe stopping the training a little bit earlier so you're gonna find that sweet spot
+
+92
+00:20:20,760 --> 00:20:41,600
+ basically i thought someone has questions so in scikit-learn early underscored stopping equals true
+
+93
+00:20:41,600 --> 00:20:50,330
+ it keeps part of the training data aside as validation data instead and stops when the validation
+
+94
+00:20:50,330 --> 00:21:05,230
+ scores stops improving there's also a setting called alpha that punishes large weights and the main check
+
+95
+00:21:05,230 --> 00:21:14,330
+ is the same as for every model compare the score on training data with the score on the test test data
+
+96
+00:21:14,330 --> 00:21:25,750
+ sorry i mean in the real world let's look at deep learning in the real world here or our mlp
+
+97
+00:21:25,750 --> 00:21:37,260
+ is the simplest kind of network so real deep learning uses special network designs for different kinds of data
+
+98
+00:21:37,950 --> 00:21:50,280
+ so for images we have something called cnn convolutional neural networks they look at small patches of the image
+
+99
+00:21:51,460 --> 00:22:06,640
+ at the time which for example you have stuff like face unlock medical image analysis or maybe even self-driving cars
+
+100
+00:22:07,680 --> 00:22:16,490
+ for text we have something called transformers and that's actually the t in chat gpt
+
+101
+00:22:17,310 --> 00:22:29,560
+ and a generative pre-trained transformer gpt and the same idea also works well for sound and many other
+
+102
+00:22:29,560 --> 00:22:41,250
+ things now by by now i mean what's what's haven't we touched yet and these models are pretty huge i mean
+
+103
+00:22:41,250 --> 00:22:52,860
+ they're big large language models have billions of weights and trained on enormous amounts of text and
+
+104
+00:22:52,860 --> 00:23:01,410
+ thousands of graphic cards for weeks probably that's why only a few companies can train them from scratch
+
+105
+00:23:01,410 --> 00:23:11,640
+ and the libraries for these are something called pytorch and tensorflow with keras and it's not scikit-learn
+
+106
+00:23:12,390 --> 00:23:24,890
+ but the idea you learn today i mean neuron weights layers loss gradient descent epochs are basically the same
+
+107
+00:23:24,890 --> 00:23:50,190
+ so let me see if i can sort of know here you have tensorflow is their official uh website and you can use
+
+108
+00:23:50,190 --> 00:23:58,970
+ as this with keras and this is basically uh yeah this is just some example code but you can run this
+
+109
+00:23:59,770 --> 00:24:07,710
+ and run quick start uh it's opening in google collab oh okay got it maybe you can look into that but you
+
+110
+00:24:07,710 --> 00:24:20,570
+ have a lot of tutorials uh you can either do it with this uh library or as i used to do it was with keras
+
+111
+00:24:20,570 --> 00:24:31,680
+ which i think is a little bit easier and we can see here we can actually see they have yeah much better
+
+112
+00:24:31,680 --> 00:24:38,880
+ names to be honest and here we can see our uh layers basically hidden layers and all of that
+
+113
+00:24:38,880 --> 00:24:48,080
+ here's the relu remember that here's epochs they have 10 10 epochs here and in this case they are
+
+114
+00:24:49,180 --> 00:25:14,990
+ running convolutional you look into that and you guys have time okay whack and also you have pytorch
+
+115
+00:25:14,990 --> 00:25:24,870
+ you can just google for pytorch i think pytorch which is most popular one today okay so when to
+
+116
+00:25:24,870 --> 00:25:35,510
+ not use a neural network well neonets are powerful but they are not always the right tool on small tables
+
+117
+00:25:35,510 --> 00:25:46,740
+ basically of data like apartments or churn data and simpler models are often just as good and sometimes better i mean
+
+118
+00:25:47,950 --> 00:26:05,880
+ so you don't actually need to invent the wheel again i mean if you must explain decisions for
+
+119
+00:26:05,880 --> 00:26:17,910
+ example why a loan was rejected a network is basically a black box thousands of weights don't give a human
+
+120
+00:26:17,910 --> 00:26:29,730
+ readable reason and networks need more tuning for example i mean the size the scaling the number of epochs for example
+
+121
+00:26:29,730 --> 00:26:38,220
+ and where they actually shine the neural nets is basically images sound text
+
+122
+00:26:39,000 --> 00:26:47,110
+ and very very large data sets and that's actually where nothing else come close
+
+123
+00:26:47,770 --> 00:26:55,970
+ so the professional approach here is basically start simple and only go to a neural net if the data and
+
+124
+00:26:55,970 --> 00:27:12,590
+ the problem basically call for it we'll talk a little bit more about this now i'm gonna send you videos like i did the other days i mean this subject is pretty big
+
+125
+00:27:12,590 --> 00:27:20,780
+ uh you will need a lot of time uh just uh deep diving on this honestly
+
+126
+00:27:20,780 --> 00:27:34,490
+ uh but i'm gonna give you some time to uh learn the theory here uh creating a model uh creating a neural net
+
+127
+00:27:35,300 --> 00:27:46,440
+ is i will not say it's the easy part it's not it's the fun part if you ask me uh and this hangs on what computer you guys have
+
+128
+00:27:46,440 --> 00:27:56,810
+ because this will take a lot of computing power i see people use this in the cloud when you need to train
+
+129
+00:27:57,370 --> 00:28:04,740
+ a bigger model then you might need better hardware or you can sometimes rent from the cloud
+
+130
+00:28:07,010 --> 00:28:20,260
+ or build one yourself it depends uh when you're gonna see this in the real world well if you well if you're working on on a unique
+
+131
+00:28:20,640 --> 00:28:35,520
+ uh a unique project that isn't out there then you might need to train uh yourself which i did back
+
+132
+00:28:35,520 --> 00:28:45,680
+ in the days remember i was in a project uh it's actually it was actually finding parasites in
+
+133
+00:28:47,630 --> 00:28:59,540
+ microscopic pictures basically so in that case we actually used uh image recognition because we only needed to know
+
+134
+00:29:00,330 --> 00:29:11,980
+ where the parasites were where the parasites were in the stool so uh yeah it was back and forth for a couple of months
+
+135
+00:29:12,450 --> 00:29:31,040
+ testing and trying and playing around uh until we managed to get it working properly so this is going to be a lot of trial and error
+
+136
+00:29:31,040 --> 00:29:48,390
+ so i'm going to give you of course a couple of labs but i'm also going to give you some
+
+137
+00:29:51,930 --> 00:30:03,280
+ theory so you can try to if you haven't seen this before then this might be a bit overwhelming
+
+138
+00:30:04,080 --> 00:30:13,210
+ so i think the theory here is pretty important before you start coding anything uh the codes are pretty
+
+139
+00:30:13,210 --> 00:30:15,940
+ straightforward i mean you can just be straightforward i mean you can just write a script and
+
+140
+00:30:17,210 --> 00:30:28,340
+ have your computer recognize if if a picture is a cat or dog i mean it's it's not that hard to do
+
+141
+00:30:29,060 --> 00:30:32,180
+ there is plenty on on the web as well you can even ask
+
+142
+00:30:33,370 --> 00:30:36,530
+ the chat gpt or whatever you're using he's going to give you
+
+143
+00:30:37,200 --> 00:30:48,320
+ um a small piece of code usually it's keras library and that's easy to install as well it's just a pip install
+
+144
+00:30:48,320 --> 00:30:58,250
+ so of course this is already tested so you can try out the the tested scripts out there if you want
+
+145
+00:30:59,090 --> 00:31:20,990
+ um i would recommend doing that if this is what you are interested in i'm going to show you something
+
+146
+00:31:20,990 --> 00:31:43,900
+ else but i'll send it as a video instead okay do you have any questions yes odian yes it was uh
+
+147
+00:31:43,900 --> 00:31:51,130
+ basically just the thing i wanted to ask about in chat i was just wondering um the like term
+
+148
+00:31:51,130 --> 00:31:57,990
+ random state just seemed a bit like contradictory because like if we specified a number it seems like
+
+149
+00:31:57,990 --> 00:32:05,330
+ it'll always be the same thing but maybe it's not something to worry about that much i guess
+
+150
+00:32:05,330 --> 00:32:13,120
+ yeah but the random state it fixes basically the randomness so you get the same result every time
+
+151
+00:32:14,530 --> 00:32:38,170
+ you run the code so the number itself doesn't actually matter okay any other questions oh so
+
+152
+00:32:38,170 --> 00:32:50,250
+ this was crystal crystal clear as well i mean this week is just a start we will do much more than this
+
+153
+00:32:50,250 --> 00:33:02,090
+ later but focus on the theory here i know it's a lot the labs isn't that important i would i would
+
+154
+00:33:02,090 --> 00:33:11,320
+ focus more on the theory and try to understand this instead of doing any labs but if you understand it
+
+155
+00:33:11,320 --> 00:33:18,780
+ and you want to have a challenge then there is gonna be labs for you of course i'm gonna send some
+
+156
+00:33:18,780 --> 00:33:47,690
+ let me see if i can find it here there is pretty good i used to watch back in the days find it it's a
+
+157
+00:33:47,690 --> 00:34:15,720
+ youtube uh channel i'm looking for a youtube channel here so hard to find there it is i can show it to you
+
+158
+00:34:16,520 --> 00:34:27,360
+ the sound okay so yeah it's a channel uh you see it's a lot of videos actually i don't know if you're
+
+159
+00:34:27,360 --> 00:34:45,560
+ gonna the time to see them all i would say look till let me see that's important so i mean they are not
+
+160
+00:34:45,560 --> 00:34:57,070
+ long so they're quite uh i think everything is important but at least to back propagation is should be
+
+161
+00:34:57,070 --> 00:35:14,790
+ fine so 30 videos yeah you see it's it's quite old nine years ago but it's still uh pretty good i'll send
+
+162
+00:35:14,790 --> 00:35:32,210
+ this in the chat as well do you have any questions
+
