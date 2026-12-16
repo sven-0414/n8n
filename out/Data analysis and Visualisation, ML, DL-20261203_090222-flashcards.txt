@@ -1,19 +1,45 @@
-What is the basic structure of a neural network?;A neural network consists of layers of interconnected artificial neurons that process information through mathematical operations like multiplication and addition.
+What is the inspiration behind neural networks?;Neural networks are inspired by the biological brain and its structure of interconnected neurons.
 
-How do neurons in a neural network operate?;Each neuron receives multiple inputs, multiplies them by weights, adds a bias, and applies an activation function to produce an output.
+How do artificial neurons process information?;Artificial neurons receive inputs, combine them with weights, add a bias, and pass the result through an activation function.
 
-What role do activation functions play in neural networks?;Activation functions introduce non-linearity into the network, enabling it to learn complex patterns that would be impossible with only linear operations.
+What role do weights play in a neuron?;Weights determine the importance and direction (positive or negative) of each input to the neuron.
 
-What is backpropagation used for in training neural networks?;Backpropagation calculates the gradient of the loss function with respect to each weight by applying the chain rule, allowing weights to be updated via gradient descent.
+What is the purpose of an activation function in a neural network?;Activation functions introduce non-linearity into the network, enabling it to learn complex patterns.
 
-Why is data scaling important for neural networks?;Neural networks are sensitive to input scales, and proper scaling ensures that all features contribute equally to learning and improves convergence speed.
+Which activation function outputs values between 0 and 1 and is used for binary classification?;The sigmoid function maps inputs to probabilities between 0 and 1 for binary classification problems.
 
-What are the main components of a neural network's architecture?;A neural network has an input layer, one or more hidden layers, and an output layer, with each neuron connected to neurons in the next layer.
+What does ReLU stand for and how does it work?;ReLU stands for Rectified Linear Unit. It outputs zero for negative inputs and the input value itself for positive inputs.
 
-How does gradient descent work in training neural networks?;Gradient descent adjusts weights iteratively in the direction opposite to the gradient of the loss function, using a learning rate to determine step size.
+When would you use a softmax activation function?;Softmax is used in the output layer for multi-class classification to convert outputs into probabilities that sum to 100%.
 
-What is overfitting in neural networks and how can it be prevented?;Overfitting occurs when a network memorizes training data instead of learning generalizable patterns; it can be mitigated through regularization, early stopping, and reducing model complexity.
+What are the three main types of layers in a neural network?;The three main layers are input, hidden, and output layers.
 
-What are the limitations of using neural networks?;Neural networks require large amounts of data, significant computational resources, and are often not interpretable, making them unsuitable for small datasets or applications requiring explainable decisions.
+How many neurons does an output layer typically contain for binary classification?;For binary classification, the output layer contains one neuron.
 
-What is the difference between a sigmoid and ReLU activation function?;The sigmoid function maps inputs to values between 0 and 1, commonly used in binary classification, while ReLU outputs the input if positive or zero otherwise, often used in hidden layers due to its simplicity.
+What is the role of bias in a neuron?;Bias allows the neuron to shift its activation threshold, making it more flexible in learning patterns.
+
+What is the main challenge with neural network training without activation functions?;Without activation functions, multi-layer networks would be mathematically equivalent to a single linear layer and unable to learn complex relationships.
+
+How does gradient descent help in training neural networks?;Gradient descent adjusts weights by moving in the direction of steepest decrease in loss, minimizing prediction errors over time.
+
+What is backpropagation used for in neural networks?;Backpropagation calculates how much each weight contributed to the error and adjusts them accordingly to improve predictions.
+
+What does the learning rate control in gradient descent?;The learning rate controls the step size taken during weight updates in gradient descent.
+
+Why is data scaling important before training a neural network?;Data scaling ensures all features contribute equally to the learning process and prevents instability from vastly different input ranges.
+
+What preprocessing technique is commonly used with neural networks in scikit-learn?;StandardScaler is often used to normalize feature values to have zero mean and unit variance.
+
+What causes overfitting in neural networks?;Overfitting occurs when a network learns to memorize training data instead of generalizing due to its high capacity.
+
+How can overfitting be managed in neural networks?;Overfitting can be managed by controlling network size, stopping early, using regularization, and increasing training data.
+
+What are some advantages of using neural networks?;Neural networks excel at image recognition, audio processing, text understanding, and handling large datasets effectively.
+
+When should you avoid using neural networks?;Avoid neural networks for small datasets, when interpretability is required, or when explainable decisions are necessary.
+
+What type of neural network is best suited for image data?;Convolutional Neural Networks (CNNs) are designed specifically for processing image data.
+
+What makes transformers useful in natural language processing?;Transformers specialize in sequential text data and are used for tasks like translation, summarization, and language modeling.
+
+How much computational power do modern deep learning models typically require?;Modern models often require billions of weights, weeks of training time, specialized hardware, and significant financial investment.

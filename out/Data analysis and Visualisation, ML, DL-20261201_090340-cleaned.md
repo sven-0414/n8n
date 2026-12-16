@@ -1,369 +1,257 @@
-# Machine Learning Overview
+# Machine Learning: Regression, Classification, and Clustering
 
-## Supervised vs Unsupervised Learning
+## Overview of Machine Learning Tasks
 
-### What is Machine Learning?
-Machine learning equals learning rules from examples. Features (x) are used to predict labels (y). This approach allows models to make predictions based on patterns they learn from training data.
+### Definition of Supervised vs Unsupervised Learning
 
-### Types of Problems in ML
-- **Supervised Learning**: The model learns from input-output pairs where the correct answers (labels) are known.
-  - **Regression**: Predicts numerical values (e.g., house price, number of visitors)
-  - **Classification**: Predicts categorical labels (e.g., customer will leave or stay, spam/not spam)
-- **Unsupervised Learning**: Finds patterns or groups without knowing the correct answers.
-  - **Clustering**: Groups similar data points together without predefined categories
+**Supervised learning** involves training a model on labeled data where both input features (x) and output labels (y) are known. The goal is to predict the label for new data points.
 
-### Supervised vs Unsupervised Learning
-Supervised learning uses labeled training data to predict outcomes, while unsupervised learning discovers hidden patterns in unlabeled data.
+**Unsupervised learning** deals with unlabeled data, where the model tries to find hidden patterns or groupings in the data without knowing what the outcomes should be.
 
-```python
-# Example of supervised learning with regression
-from sklearn.linear_model import LinearRegression
-import pandas as pd
+### Types of Problems
 
-# Training data with features and labels
-X_train = [[100], [150], [200]]  # Area in square meters
-y_train = [300000, 450000, 600000]  # Prices in kronor
+There are three main types of problems that machine learning models can solve:
+1. **Regression**: Predicting continuous values (e.g., predicting house prices)
+2. **Classification**: Predicting discrete categories (e.g., determining if a customer will churn)
+3. **Clustering**: Finding groups or patterns in data without predefined labels
 
-model = LinearRegression()
-model.fit(X_train, y_train)
+## Regression
 
-# Predict new value
-X_new = [[120]]
-prediction = model.predict(X_new)
-print(prediction)  # Output: predicted price for 120m² apartment
-```
+### What is Regression?
 
-## Features vs Labels
+**Regression** is a type of supervised learning where the target variable (label) is continuous, meaning it can take any value within a range. For example, predicting house prices, temperature, or sales figures.
 
-### Definition
-- **Features (x)**: Input variables or information used to make predictions
-- **Labels (y)**: The target variable we want to predict (output)
+In regression, we use input features (x) to predict numerical outputs (y). The model learns relationships between features and the target variable through training data.
 
-### Example
-If predicting house prices:
-- Features might include area, district, balcony presence, distance from center
-- Label would be the price of the house
+### Multiple Features in Regression
 
-```python
-# Feature vs label distinction
-data = {
-    'area': [100, 150, 200],
-    'district': ['center', 'luthagen', 'savia'],
-    'price': [300000, 450000, 600000]
-}
+While simple models may use only one feature, real-world problems often require multiple features. For instance, predicting house prices depends not just on area but also on district, balcony presence, distance from city center, year built, etc.
 
-# Features are area and district
-# Label is price
+Linear regression can handle multiple features simultaneously:
+- Each feature gets its own coefficient (weight)
+- The model learns how much each feature contributes to the prediction
+- Example coefficients: area adds about 48,000 per square meter, balcony adds about 146,000, distance from center subtracts about 109 per kilometer
 
-X = data[['area', 'district']]  # Features
-y = data['price']  # Label
-```
+### Why More Features Can Improve Predictions
 
-## Regression Analysis
+Adding more relevant features helps the model understand complex relationships better. However, including irrelevant or "useless" features can actually hurt performance because they introduce noise and make training harder.
 
-### Understanding Regression Models
-Linear regression can use multiple features simultaneously. Each feature gets a coefficient (weight) that shows its influence on the prediction.
+## Working with Text Data: One-Hot Encoding
 
-### Coefficient Interpretation
-When adding more features, coefficients change because the model can now separate effects:
-- Area coefficient increased from 38,000 to 48,000 when distance was included
-- This happens because big apartments are often further out, so area alone had to explain that
+### The Problem with Text Columns
 
-```python
-# Multiple feature regression example
-import pandas as pd
-from sklearn.linear_model import LinearRegression
-
-# Sample data with multiple features
-data = {
-    'area': [100, 150, 200, 120],
-    'distance_from_center': [2, 5, 8, 3],  # kilometers
-    'balcony': [0, 1, 1, 0],  # binary indicator
-    'price': [300000, 450000, 600000, 350000]
-}
-
-df = pd.DataFrame(data)
-
-# Multiple features regression
-X = df[['area', 'distance_from_center', 'balcony']]
-y = df['price']
-
-model = LinearRegression()
-model.fit(X, y)
-
-print(f"Area coefficient: {model.coef_[0]:.2f}")
-print(f"Distance coefficient: {model.coef_[1]:.2f}")
-print(f"Balcony coefficient: {model.coef_[2]:.2f}")
-```
-
-### Feature Selection Considerations
-- More useful features usually improve model performance
-- Useless features can hurt performance
-- Choosing relevant features is a significant part of the job
-
-## Handling Text Features
-
-### Problem with Text Data
-Text columns like district cannot be directly used in models because models only understand numbers.
+Text columns like "district" cannot be directly used in machine learning models since these models only understand numbers. Simply assigning numbers to categories (e.g., center=1, luthagen=2, savia=3) creates artificial ordering that doesn't exist.
 
 ### One-Hot Encoding Solution
-One-hot encoding converts text categories into binary columns (0 or 1). Each category gets its own column.
 
-### Why Not Just Number Categories?
-Numbering categories creates artificial ordering that doesn't exist:
-- If we number center=1, luthagen=2, savia=3, the model thinks savia is "three times" center
-- This introduces false relationships between categories
+One-hot encoding converts categorical text data into numerical format by creating binary columns for each category:
+- Each category becomes its own column
+- Value 1 indicates presence of that category
+- Value 0 indicates absence of that category
 
 ```python
+# Example using pandas get_dummies function
 import pandas as pd
 
-# Sample data with text column
-data = {
-    'district': ['center', 'luthagen', 'savia', 'center'],
-    'price': [300000, 450000, 600000, 350000]
-}
-
-df = pd.DataFrame(data)
-
-# One-hot encoding
-df_encoded = pd.get_dummies(df, columns=['district'])
-print(df_encoded)
+# Sample data with district column
+data = pd.DataFrame({'district': ['centrum', 'luthagen', 'savia']})
+encoded_data = pd.get_dummies(data, columns=['district'])
+print(encoded_data)
 ```
 
-Output:
-```
-   price  district_center  district_luthagen  district_savia
-0  300000                1                  0               0
-1  450000                0                  1               0
-2  600000                0                  0               1
-3  350000                1                  0               0
-```
+### When Not to Use One-Hot Encoding
 
-### When Numerical Ordering Makes Sense
-When categories have a natural order, numerical encoding can be appropriate:
-- Small, Medium, Large (1, 2, 3)
-- Low, Medium, High (1, 2, 3)
+If categories have a natural order (e.g., small, medium, large), numerical encoding might make sense instead of one-hot encoding.
 
-## Data Splitting and Validation
+## Data Splitting and Model Evaluation
 
-### Importance of Data Isolation
-Never test on training data - this leads to overfitting where the model memorizes instead of learning.
+### The Importance of Separating Training and Testing Data
+
+It's crucial never to test on training data because:
+- Models can memorize patterns in training data
+- This leads to overfitting where the model performs well on known data but poorly on new, unseen data
+- Real-world performance is measured by how well models generalize to new situations
 
 ### Proper Data Splitting Process
-- **Training data** (~80%): Used for model learning
-- **Validation data** (~10-20%): Used for comparing models and choosing settings  
-- **Test data** (~10-20%): Used only once at the very end to report final performance
 
-### Key Principles
-- Model must never see test data during training
-- Test data represents real-world scenarios
-- If model performs well on training but poorly on test, it has overfitted
+**Training Data**: ~80% of data used to train the model
+**Test Data**: ~20% of data used for final evaluation (never seen during training)
+
+This mimics real-world conditions where models encounter new data they've never seen before.
+
+### Train-Validation-Test Split
+
+For serious projects, we typically split data into three parts:
+1. **Training Set**: Used to train the model
+2. **Validation Set**: Used to tune hyperparameters and compare different models
+3. **Test Set**: Used only once at the very end to report final performance
+
+### Using train_test_split Function
 
 ```python
 from sklearn.model_selection import train_test_split
-import numpy as np
 
-# Sample dataset
-X = np.array([[1], [2], [3], [4], [5], [6], [7], [8], [9], [10]])
-y = np.array([2, 4, 6, 8, 10, 12, 14, 16, 18, 20])
-
-# Split data (20% test size)
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-
-print(f"Training samples: {len(X_train)}")
-print(f"Test samples: {len(X_test)}")
+# Split data into training and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 ```
 
-### Stratified Splitting for Classification
-When dealing with imbalanced classes (like churn data where only 17% of customers left), use stratification to maintain class proportions in both training and test sets.
+### Stratification for Classification Problems
+
+When dealing with classification problems where certain classes are rare (e.g., only 17% of customers churn), we use stratification to ensure both training and test sets maintain the same proportion of each class.
 
 ```python
-# Stratified split example
-from sklearn.model_selection import train_test_split
-
-# For classification problems with imbalanced classes
-y = [0, 0, 0, 0, 1]  # 4 non-churners, 1 churner
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, stratify=y, random_state=42
-)
+# Using stratify parameter for balanced splits
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y)
 ```
 
 ## Classification Models
 
 ### Logistic Regression
-- Despite the name "regression," it's used for classification problems
-- Outputs probability of belonging to each class (always sums to 1)
-- Uses threshold (usually 0.5) to make final predictions
-- Linear regression approach with probability outputs
 
-```python
-from sklearn.linear_model import LogisticRegression
-from sklearn.datasets import make_classification
+Logistic regression is used for classification tasks despite its name including "regression." It:
+- Outputs probabilities between 0 and 1
+- Predicts the likelihood that a sample belongs to a particular class
+- Uses a threshold (usually 0.5) to make final binary predictions
 
-# Create sample data
-X, y = make_classification(n_samples=100, n_features=2, n_redundant=0, 
-                          n_informative=2, n_clusters_per_class=1, random_state=42)
+#### Key Characteristics:
+- Fast to train and predict
+- Works well on many problems
+- Easy to explain (one weight per feature)
+- Good baseline model to start with
 
-# Logistic regression model
-model = LogisticRegression()
-model.fit(X, y)
+#### Probability vs Binary Prediction:
 
-# Predict probability for new sample
-new_sample = [[0.5, 0.5]]
-probabilities = model.predict_proba(new_sample)
-prediction = model.predict(new_sample)
-
-print(f"Probabilities: {probabilities}")
-print(f"Prediction: {prediction}")
-```
+For example, if a customer has a 45% probability of leaving:
+- The model predicts they will stay (since 0.45 < 0.5)
+- But this is still high risk information that web shops can use for targeted offers
 
 ### Decision Trees
-- Works like a flowchart of yes/no questions (20 questions game style)
-- Learns which questions split the data best
-- Easy to interpret and explain decisions
-- Can be visualized and shown to stakeholders
 
-```python
-from sklearn.tree import DecisionTreeClassifier
+Decision trees are flowchart-like models that make decisions based on feature values:
+- Start with a question about features
+- Follow branches based on answers to questions
+- End at leaf nodes with final predictions
 
-# Decision tree model
-tree_model = DecisionTreeClassifier(max_depth=3, random_state=42)
-tree_model.fit(X_train, y_train)
+#### Advantages:
+- Highly interpretable (can explain why a decision was made)
+- Easy to visualize and communicate to stakeholders
+- No need for scaling or preprocessing
 
-# Tree structure can be visualized with:
-# from sklearn.tree import export_text
-# tree_rules = export_text(tree_model, feature_names=['feature1', 'feature2'])
-```
+#### Disadvantages:
+- Can easily overfit by memorizing training data
+- Deep trees are sensitive to small changes in data
+- Need to control depth using parameters like `max_depth`
 
 ### K-Nearest Neighbors (KNN)
-- Simplest idea: find k most similar training examples to new data point
-- Similarity measured by distance in feature space
-- Prediction made by voting among neighbors
-- No learning phase - just stores training data
 
-```python
-from sklearn.neighbors import KNeighborsClassifier
+KNN is a simple yet effective classification algorithm:
+- For a new sample, find the k most similar samples in training data
+- Have these neighbors "vote" on the prediction
+- The class with most votes wins
 
-# KNN model with k=5
-knn_model = KNeighborsClassifier(n_neighbors=5)
-knn_model.fit(X_train, y_train)
+#### Key Characteristics:
+- No learning phase (just stores training data)
+- Prediction time is slow for large datasets
+- Requires scaled features for accurate distance calculations
+- Sensitive to choice of k value
 
-# Make prediction
-prediction = knn_model.predict([[0.5, 0.5]])
-print(f"Prediction: {prediction}")
-```
+#### Choosing K Value:
+- k=1: Very sensitive to noise (overfitting risk)
+- Large k: May oversimplify and miss important patterns
+- Common approach: Try different values (like 5) and choose based on validation performance
 
-### Model Comparison Process
-1. Use training data to learn models
-2. Use validation data to compare different models/settings
-3. Use test data only once at end for final performance report
+## Clustering
 
-## Clustering Analysis
+### What is Clustering?
 
-### Unsupervised Learning Approach
-Clustering finds groups in data without knowing what the groups should be.
+Clustering is an unsupervised learning technique where the algorithm finds natural groupings in data without any prior knowledge of what these groups should be.
 
-### K-Means Algorithm
-- **K**: Number of groups to find (user-specified)
-- **Process**: 
-  1. Randomly place k center points
-  2. Assign each data point to nearest center
-  3. Move centers to group averages
-  4. Repeat until convergence
+### K-Means Clustering
 
-```python
-from sklearn.cluster import KMeans
-import matplotlib.pyplot as plt
+K-means is the most common clustering method:
+1. Choose number of clusters (k)
+2. Randomly place k center points
+3. Assign each data point to nearest cluster center
+4. Move centers to mean position of assigned points
+5. Repeat steps 3-4 until convergence
 
-# Sample customer data
-customers = [[10, 50], [15, 60], [20, 70], [5, 30], [8, 40]]
+#### Example Application:
+In a web shop, customers can be grouped by number of orders and average order value into meaningful segments like:
+- Blue group: Low-order customers with small orders
+- Orange group: Frequent buyers with high-value orders  
+- Green group: Moderate activity customers
 
-# Apply K-means clustering with k=3
-kmeans = KMeans(n_clusters=3, random_state=42)
-clusters = kmeans.fit_predict(customers)
+### Choosing K Value
 
-print(f"Cluster assignments: {clusters}")
-```
+A major challenge in clustering is selecting the appropriate number of clusters (k). The algorithm will form whatever number of groups you specify, but it's up to human judgment to determine if these groups are meaningful.
 
-### Human Interpretation Required
-Clustering algorithms don't interpret results automatically - humans must:
-- Look at resulting groups
-- Give meaningful names to clusters
-- Understand business implications
-
-## Data Scaling
+## Scaling Features
 
 ### Why Scaling Matters
-Models that measure distance (KNN, KMeans) can be misled by features with different scales.
 
-### Example Problem
-If one feature has values 10 orders and another has 500 kronor:
-- Distance-based models will think 500 kronor is much more important than 10 orders
-- Features are compared by raw numerical value, not relative importance
+Some machine learning algorithms measure distances between data points. If features have very different scales:
+- A feature with large numbers (e.g., price in kronor) dominates
+- Smaller-scale features become irrelevant
+- This leads to biased predictions
+
+### Standard Scaler Solution
+
+Standard scaling transforms all features so they have:
+- Mean of 0
+- Standard deviation of 1
+- Equal influence on distance calculations
 
 ```python
 from sklearn.preprocessing import StandardScaler
-import numpy as np
 
-# Sample data with different scales
-data = np.array([[10, 500], [20, 1000], [15, 750]])  # orders, kronor
-
-# Scaling to mean=0 and similar spread
+# Scale features using standard scaler
 scaler = StandardScaler()
-scaled_data = scaler.fit_transform(data)
-
-print("Original data:")
-print(data)
-print("\nScaled data:")
-print(scaled_data)
+X_scaled = scaler.fit_transform(X)
 ```
 
-### Which Models Need Scaling?
-- **Distance-based models**: KNN, KMeans, Neural Networks
-- **Linear/Logistic Regression**: Often helpful but not required
-- **Tree-based models**: Don't need scaling (they compare one feature at a time)
+### When Scaling is Necessary
 
-## Model Selection Guidelines
+**Required for**: Distance-based algorithms (KNN, K-means, neural networks)
+**Not Required for**: Tree-based algorithms (decision trees, random forests)
 
-### Starting Simple
-1. Begin with simple models (linear/logistic regression)
-2. Establish baseline performance
-3. Add complexity only if needed
+### Example of Scaling Impact
 
-### Model Suitability
-- **Linear/Logistic Regression**: Fast, interpretable, good baseline
-- **Decision Trees**: Easy to explain decisions to stakeholders
-- **KNN**: Simple concept, works well with small datasets
-- **Neural Networks**: Powerful for complex data (images, text) but often overkill for simple tables
+Consider three customers:
+- Customer A: 10 orders, 500 kronor
+- Customer B: 40 orders, 500 kronor  
+- Customer C: 10 orders, 2500 kronor
 
-### Evaluation Process
-- Try multiple models
-- Compare on validation data
-- Select best performing model based on validation scores
-- Final evaluation only on test data once
+Without scaling:
+- Distance between A and B: 30 orders (large difference)
+- Distance between A and C: 2000 kronor (huge difference)
+- Model would think B is closer to A than C is to A
+
+With scaling:
+- Both features are treated equally in distance calculations
+- Differences are compared fairly across all features
 
 ## Summary of Key Concepts
 
-### Data Handling
-1. **One-hot encoding** for text features using `pd.get_dummies()`
-2. **Train/test split** with `train_test_split()` function
-3. **Stratified splitting** for classification problems
+### Data Management Best Practices
+1. Always separate training, validation, and test data
+2. Never use test data during model development
+3. Use stratification for imbalanced classification datasets
+4. Implement proper data splitting with `train_test_split`
 
-### Model Types
-1. **Regression**: Predict numerical values
-2. **Classification**: Predict categories (logistic regression, decision trees, KNN)
-3. **Clustering**: Find groups without labels (K-means)
+### Feature Handling
+1. Convert text columns using one-hot encoding (`get_dummies`)
+2. Understand when to use numerical vs categorical encoding
+3. Be aware of feature selection importance
 
-### Data Management
-1. **Never test on training data**
-2. **Use three data splits**: train/validation/test
-3. **Scale features** for distance-based algorithms
+### Model Selection Strategy
+1. Start simple (linear/logistic regression)
+2. Compare multiple models on validation data
+3. Choose based on performance and interpretability needs
+4. Consider computational requirements for different algorithms
 
-### Key Terminology
-- **Features**: Input variables used for prediction
-- **Labels**: Target variable to predict
-- **Overfitting**: When model memorizes training data instead of learning patterns
-- **Validation**: Intermediate step for comparing models and settings
-- **Test**: Final performance measurement on unseen data
+### Algorithm-Specific Requirements
+- **Regression**: Usually doesn't require scaling, handles multiple features well
+- **Classification**: Logistic regression is fast, decision trees are interpretable, KNN requires scaling
+- **Clustering**: K-means requires scaling, need to choose appropriate k value
+
+The key takeaway is that successful machine learning involves understanding not just algorithms but also proper data management, feature engineering, and model evaluation techniques.
