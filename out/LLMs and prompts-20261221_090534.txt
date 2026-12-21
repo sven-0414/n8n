@@ -1,0 +1,172 @@
+go can you see my screen perfect all right start okay so as before we have some theory here in the
+morning and then some labs in the afternoon or after it basically if something else is unclear
+you can of course stop me and ask if you wonder about it maybe someone else does too this is not
+there we go we start from that all right for the next couple of days we're going to talk about
+large language models so basically llms uh the technology behind chat gpt cloud gemini and many
+many more you probably used one have you let me just ask that question maybe someone hasn't
+so but i assume that everyone has can you raise your hand if you had pretty interesting everyone
+does it's you can take down your hands of course under a little bit under the hood and learn to use
+them properly in for example our code or whatever so the plan is of course on theory then by the end
+of this you will build your own application now i know it's christmas and all of that stuff
+uh pretty soon uh but we'll try uh to do as much as possible uh during these weeks because these weeks
+have a lot of uh yeah red days and it's newer new year and so on and so on so we're gonna look at uh we're gonna
+look what the language model actually does why basically why these prompts work why models make
+things up sometimes and how also to build safe applications if you connect this to what you
+already know in the machine learning part you trained models on tables uh the churn model looked at the
+customer and then it predicted it will they leave or not for example uh a language model is the same idea
+uh it's just enormous of course it's a neural network like mlp uh uh hopefully i think you trained that
+but with billions of weights and instead of thousands for example so its input is text and it predicts
+what text should come next basically so it learned from a huge amount of texts so it's basically websites
+books articles code whatever and the neural network ideas are the same as in the machine learning part
+weight layers loss training and this but the scale here is completely different another note another
+thing you can remember is the design is called transformer it's basically the t in gpt i'm just gonna
+mention it now uh maybe we can look inside it a little bit later so what a language model is well here's
+the most important sentence of the day a language model predicts predicts the next word and that's all
+it does over and over so when you ask for example what is the capital of sweden the model doesn't look
+it up in database it calculates giving this text what's most likely is the next word and the word the for
+example be that if it is then then of course giving the question plus the the what comes next capital and
+so on and so on and so on and so on so it's it starts to basically predict it one piece at a time until
+it predicts of course uh that the answer is finished so it learned which words tend to follow which by reading
+in an enormous amount of text so to predict the next word in millions of different texts as well
+the model has to pick up of course grammar facts styles and even some reasoning patterns of course
+and that's why it seems so smart but keep this in mind for the whole course i would say it's predicting
+likely text not checking what's true that the one fact explains most of the problems we will see
+that's one fact so if i ask a question here so if the model only predicts likely words why can it answer
+questions it has never seen before well that's because it has learned general patterns of language
+and knowledge not just whole answers and it combined those patterns like the digit network
+recognized digits it has never seen for example if you remember that tokens i mean i said the model
+predicts the next word and it is a small lie in that of course a little bit uh it's actually it actually
+predicts the next token i would say a token is a piece of text often a whole short word sometimes part
+of a word and sometimes just a space or maybe a situation mark common words like the or bike are
+one token rarer words like the shop name i don't know willis or something like that uh are split into
+several pieces basically so each token is turned into a number and the model only ever sees the numbers
+so a rule of thumb for for for english for example one token is about three quarters of a word so 100 words
+is roughly 130 tokens other languages usually need more tokens for the same text so why should you care
+because everything is counted in tokens so how much text the model can handle at once how fast it is and
+for example with cloud apis how much you pay and in the lab later you will count the tokens in your own
+question as well predicting the next token let's look closer at that step for every possible token tens of
+thousands of them the model gives a probability so after for example i rented a bike and rode it to the beach
+might get 21 percent and park might get 18 and station might get nine percent and so on and so on so
+the numbers on i mean the numbers on the slide are made up but that's of course the idea so one token
+is picked it's added to the text and the whole thing goes through the model again to predict the next one
+so every single token of an answer is one run through the network and that's why you see the answer appear
+word by word in in in in chat gpt for example it isn't show i mean it isn't a show the model really
+is producing it one token at a time and so if you remember the classifier on neural network when we
+talked about neural network with 10 outputs so one per digit this is basically the same but with one output per
+token in the vocabulary okay so how does a model get this good well it's three steps here so step one
+is pre-training the model reads an enormous amount of text and practices predicting the next token
+of course billion of times and every time it's wrong the weights are nudged a little you can call it
+so gradient descent exactly like the neural network uh stuff we looked at the other day and this steps
+this step takes weeks on thousands of of course uh uh graphic cards and costs a lot of money costs
+millions probably and the result uh knows language and a lot of facts but it's not an assistant yet ask it
+a question and it might just continue with more questions like a list in a document step two
+instruction tuning the model is trained further on many examples of instruction and good and good answers
+written of course by people and now it learns to answer follow instructions and act as an assist
+okay and step three we have human feedback people compare different answers and say which one is better
+the model is trained to give the kind of answer people prefer so more helpful more polite for example
+refusing harmful requests and the common name for this is rlhf which basically means reinforcement
+learning from human feedback but if you notice here none of these steps teaches the model to check
+and it learns to produce produce produce a text that looks like a good answer models are described by their
+numbers of parameters which are just the weights of the network the model we use for example is i mean
+if you look at llama 3.2 has three billion parameters and it's about two gigabytes on a disk
+that can actually run on a normal laptop and there is actually even a smaller one with one billion
+version the big cloud models like the one behind for example chat gpt or clod are much bigger and run in
+huge data centers and their exact size are often not published but bigger usually means better at reasoning
+knowledge and following complicated basically instructions but also slower more memory and more expensive
+so our small model will sometimes make silly mistakes that the big models doesn't and that's actually
+useful for learning the problems are easier basically to see context window so the context window is the
+model's uh working memory uh it's the maximum amount of text and in tokens and of course that model can
+look at when it predicts the next token so everything counts uh the instructions your question the whole
+conversation so far and any documents maybe you paste in and the answer it's writing modern models have big
+windows so llama 3.2 is built for very long texts more than a novel but olama uses a smaller window
+by default because a bigger window needs much more memory so what happens when the text is too long well
+the oldest part is cut off the model doesn't tell you i mean the mother doesn't tell you it just doesn't see it
+anymore and that's why a very long chat sometimes forgets forgets forgets basically what you said
+at the start so if i ask you guys a question if you paste in like a 300 page pdf into a small model and
+ask about chapter one what might go wrong you can answer your question in the chat if you want so the question
+is you paste in 300 page pdf here into a small model and you ask about for example chapter one or chapter
+two whatever what might go wrong here kind of just said it already i just want to see if you are with me
+yeah yeah so chapter one if you if you ask about for example chapter one chapter one might not might not fit in the window or get cut off so the model answers without having seen it
+so it might be guessing so remember the probabilities for the next token temperature controls how the model picks
+from them okay so at temperature zero it's almost always picks the most likely token the answer become
+predictable ask twice and get nearly the same answer at higher temperature less likely tokens get a bigger chance
+bigger chance uh the answer become more varied and maybe a little bit more creative and that's very high
+temperature strange or nonsense so shoes by task so extracting data classifying code or for example low temperature
+you want the same answer every time ideas for a shop name a story is a higher temperature i'm going to give you a lamp a little bit
+later but in the lab you'll ask for a sharp name at the temperature zero and
+at 1.5 and see the difference basically so if i ask you guys you build a tool that reads invoices and extracts
+the total amount so what temperature is that that is most is low because that's zero you want the most likely
+consistent answer not creativity here a model is trained once and then frozen
+it knows what was in its training data and nothing after that date and that's called the knowledge cutoff
+so for example in llama 3.2 was trained on data that ends in 2023 so it doesn't know about anything that
+happen after that new software versions or news or prices or whatever the dangerous part is the model
+doesn't always say i don't know uh ask it about recent event and it might give an answer that sounds
+right but it's outdated or maybe invented so chat prod products like chat gpt can search the web fill this
+gap and that's a separate tool added around the model not the model itself maybe later in the course we'll
+do something similar give the model a fresh information in the prompt the model has no memory here's something
+that surprises many people the model itself has no memory every time you call it it starts from zero tell
+it your name in one call and ask for it in the next and it has no idea so how does for example chat gpt remember
+what you said five messages ago well the app sends the whole conversation again every time and the model reads
+everything from the start each time and it predicts basically the next answer and that's important for when
+you build your own for example chat bot hopefully you might have some time to do that the memory is your
+code code job and it means a long conversation gets more with each message because more and more tokens
+are sent so local or cloud well there are two ways to use language models in your own code in the cloud you
+send your text to a company's api and then you get the answer you get the best models and it's fast but
+you pay per token you need an api key and your data leaves your of course computer which matters a lot for
+personal or secret data locally you download and open a model and then run run it on your own computer
+it's free and and private but the models are smaller and it depends of course well this depends on your
+hardware in this course we will actually run locally with ulama it's free for everyone so no keys
+nothing leaves basically your laptop and the good news is the code looks almost the same as for the clouds api
+hopefully later we can maybe we can maybe see how to switch that so if i ask a question here i want
+answers in the chat if a hospital wants to summarize patients records with an llm what do they need to
+think about here exactly gdpr because well i would say privacy because patient data is very sensitive and
+they will want a local model or cloud provider with strict agreements about where data is stored
+and how is used ulama is a free program that downloads and runs open models on your computer
+it runs quietly in the background as a small maybe web server on your on your machine so in the terminal
+you can type ulama pool downloads and that downloads and sorry ulama pool that downloads a model ulama run
+starts a chat right in the terminal and ulama list shows what you have and from python with the ulama
+library it's a few lines ulama.chat with a model name and the list of messages so and each message has a role
+here we have user and the content the answer is in the response.message.content and that list of messages
+with roles is is exactly what some structures all the big apis use so if you learn it here maybe you can
+use any of them ulama needs at least windows 10 or newer or mac os 14 or newer i'll send you an install
+guide later but it's pretty straightforward to install ulama it's pretty easy by now everything
+should be easy for you let's go back for example to our list from start of the day a fair summary here
+language models are very good at language writing rewriting summarizing explaining maybe translating
+changing the tone and they're good also at code because code is also text with patterns and they are good
+at sorting text into categories they are weak at exact facts they weren't sure of maybe at math and counting
+and at anything recent and at saying i don't know it should say i don't know and they can give different
+answers to the same question so if you look at the right column almost every point comes from what we said
+today next token prediction i mean next token prediction tokens the training data cut off the temperature if
+you remember that and once you understand how this works the weaknesses aren't mysterious anymore
+remember let's do some some up here an llm predicts the next token over and over tokens are the pieces of
+words limits limits and costs are counted in the tokens training is pre-training instructions tuning human
+feedback context window equals what the model can see the oldest the oldest text is cut off temperature
+means low low low equals predictable or high equals creative and no memory and knowledge cut off
+well ulama runs models locally if something feel unclear you can always answer me later okay so today's
+lab is of course install ulama and download lama 3.2 chat with the model in the terminal call the model from python
+python count tokens try temperature test memory and then the cutoff shall we start i think so i'll send you
+guys uh exercises as usual and i'll start playing around with this let me see uh do you have any questions
+for me no all right yeah which model uh i said i just said lama 3.2 uh i can show you actually actually
+actually hold on i can show you official website look into that here it is well you can you can actually
+just click download here and yeah it depends on what operating system you have if it's linux or whatever
+you can click download manually as well and then it starts to download this but i'm not gonna do that
+because i've already done that and we can click at models here and then we can search for 3.2 there it is
+and yeah it this depends of course on your computer uh the ram you might have but the the key here is
+if it's one billion then you need at least one or two gigabyte of ram if it's through sorry if it's
+three then you at least need four gigabyte of ram and so on and so on so you can click on these let
+me see this should be i don't know exactly which which one we took you can okay so when you download i
+i usually download them from the terminal actually so i install lama like you download it install it
+and then you can do this from the terminal so you can i think it's i can't remember exactly uh ulama run
+and then you give it the the model name and then also you need to give it if it's 1 billion or 3 billion
+or whatever so it knows which one there is other ones of course you can see this this list is pretty big
+i mean using one for 70 billion on on a on a laptop computer might not work that good so keep it small
+this is just for learning sorry and you can see there is a lot i mean there is a lot but be careful
+here i don't download stuff that i don't know so make sure you do some some checking before installing any
+any of these so what is these models uh where did they come from and so on and so on uh but llama is
+is a safe one so i would uh it has been used a lot and people are using it without any problems
+see if i can find some cli references there it is send you this as well so yeah olama launch whatever
+launch integration and here you have some overview and stuff like that so basically docs otherwise you can
+just ask if you have if you have a chat gpt or something like that you can just ask chat gpt on
+how you install this it's pretty straightforward it's pretty easy everyone should be able to do this by
+now um any questions any other questions go grab some coffee maybe we'll grab some fresh air take 10
+minutes of break upload the lab you're welcome thank you thank you thank you thank you thank you thank you

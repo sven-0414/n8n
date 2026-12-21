@@ -1,0 +1,688 @@
+1
+00:00:09,860 --> 00:00:26,400
+ go can you see my screen perfect all right start okay so as before we have some theory here in the
+
+2
+00:00:26,400 --> 00:00:38,170
+ morning and then some labs in the afternoon or after it basically if something else is unclear
+
+3
+00:00:38,170 --> 00:00:53,810
+ you can of course stop me and ask if you wonder about it maybe someone else does too this is not
+
+4
+00:00:53,810 --> 00:01:06,530
+ there we go we start from that all right for the next couple of days we're going to talk about
+
+5
+00:01:06,530 --> 00:01:16,240
+ large language models so basically llms uh the technology behind chat gpt cloud gemini and many
+
+6
+00:01:16,240 --> 00:01:24,930
+ many more you probably used one have you let me just ask that question maybe someone hasn't
+
+7
+00:01:24,930 --> 00:01:43,420
+ so but i assume that everyone has can you raise your hand if you had pretty interesting everyone
+
+8
+00:01:43,420 --> 00:02:03,580
+ does it's you can take down your hands of course under a little bit under the hood and learn to use
+
+9
+00:02:03,580 --> 00:02:17,050
+ them properly in for example our code or whatever so the plan is of course on theory then by the end
+
+10
+00:02:17,050 --> 00:02:22,590
+ of this you will build your own application now i know it's christmas and all of that stuff
+
+11
+00:02:22,590 --> 00:02:33,060
+ uh pretty soon uh but we'll try uh to do as much as possible uh during these weeks because these weeks
+
+12
+00:02:33,060 --> 00:02:59,600
+ have a lot of uh yeah red days and it's newer new year and so on and so on so we're gonna look at uh we're gonna
+
+13
+00:02:59,600 --> 00:03:14,400
+ look what the language model actually does why basically why these prompts work why models make
+
+14
+00:03:14,400 --> 00:03:26,780
+ things up sometimes and how also to build safe applications if you connect this to what you
+
+15
+00:03:26,780 --> 00:03:33,770
+ already know in the machine learning part you trained models on tables uh the churn model looked at the
+
+16
+00:03:33,770 --> 00:03:41,660
+ customer and then it predicted it will they leave or not for example uh a language model is the same idea
+
+17
+00:03:41,660 --> 00:03:52,010
+ uh it's just enormous of course it's a neural network like mlp uh uh hopefully i think you trained that
+
+18
+00:03:52,010 --> 00:04:02,280
+ but with billions of weights and instead of thousands for example so its input is text and it predicts
+
+19
+00:04:02,280 --> 00:04:11,440
+ what text should come next basically so it learned from a huge amount of texts so it's basically websites
+
+20
+00:04:11,440 --> 00:04:19,830
+ books articles code whatever and the neural network ideas are the same as in the machine learning part
+
+21
+00:04:19,830 --> 00:04:32,100
+ weight layers loss training and this but the scale here is completely different another note another
+
+22
+00:04:32,100 --> 00:04:40,750
+ thing you can remember is the design is called transformer it's basically the t in gpt i'm just gonna
+
+23
+00:04:40,750 --> 00:04:49,190
+ mention it now uh maybe we can look inside it a little bit later so what a language model is well here's
+
+24
+00:04:49,190 --> 00:04:58,170
+ the most important sentence of the day a language model predicts predicts the next word and that's all
+
+25
+00:04:58,170 --> 00:05:06,290
+ it does over and over so when you ask for example what is the capital of sweden the model doesn't look
+
+26
+00:05:06,290 --> 00:05:20,870
+ it up in database it calculates giving this text what's most likely is the next word and the word the for
+
+27
+00:05:20,870 --> 00:05:39,450
+ example be that if it is then then of course giving the question plus the the what comes next capital and
+
+28
+00:05:39,450 --> 00:05:47,250
+ so on and so on and so on and so on so it's it starts to basically predict it one piece at a time until
+
+29
+00:05:47,250 --> 00:06:00,510
+ it predicts of course uh that the answer is finished so it learned which words tend to follow which by reading
+
+30
+00:06:00,510 --> 00:06:09,820
+ in an enormous amount of text so to predict the next word in millions of different texts as well
+
+31
+00:06:10,370 --> 00:06:17,630
+ the model has to pick up of course grammar facts styles and even some reasoning patterns of course
+
+32
+00:06:17,630 --> 00:06:26,530
+ and that's why it seems so smart but keep this in mind for the whole course i would say it's predicting
+
+33
+00:06:26,530 --> 00:06:37,600
+ likely text not checking what's true that the one fact explains most of the problems we will see
+
+34
+00:06:37,600 --> 00:06:49,560
+ that's one fact so if i ask a question here so if the model only predicts likely words why can it answer
+
+35
+00:06:49,560 --> 00:07:03,610
+ questions it has never seen before well that's because it has learned general patterns of language
+
+36
+00:07:03,610 --> 00:07:13,360
+ and knowledge not just whole answers and it combined those patterns like the digit network
+
+37
+00:07:13,360 --> 00:07:25,800
+ recognized digits it has never seen for example if you remember that tokens i mean i said the model
+
+38
+00:07:25,800 --> 00:07:35,370
+ predicts the next word and it is a small lie in that of course a little bit uh it's actually it actually
+
+39
+00:07:35,370 --> 00:07:45,240
+ predicts the next token i would say a token is a piece of text often a whole short word sometimes part
+
+40
+00:07:45,240 --> 00:07:56,260
+ of a word and sometimes just a space or maybe a situation mark common words like the or bike are
+
+41
+00:07:56,260 --> 00:08:11,450
+ one token rarer words like the shop name i don't know willis or something like that uh are split into
+
+42
+00:08:11,450 --> 00:08:21,850
+ several pieces basically so each token is turned into a number and the model only ever sees the numbers
+
+43
+00:08:21,850 --> 00:08:33,020
+ so a rule of thumb for for for english for example one token is about three quarters of a word so 100 words
+
+44
+00:08:33,020 --> 00:08:44,800
+ is roughly 130 tokens other languages usually need more tokens for the same text so why should you care
+
+45
+00:08:44,800 --> 00:08:55,100
+ because everything is counted in tokens so how much text the model can handle at once how fast it is and
+
+46
+00:08:55,100 --> 00:09:04,470
+ for example with cloud apis how much you pay and in the lab later you will count the tokens in your own
+
+47
+00:09:04,470 --> 00:09:24,590
+ question as well predicting the next token let's look closer at that step for every possible token tens of
+
+48
+00:09:24,590 --> 00:09:36,520
+ thousands of them the model gives a probability so after for example i rented a bike and rode it to the beach
+
+49
+00:09:37,010 --> 00:09:45,570
+ might get 21 percent and park might get 18 and station might get nine percent and so on and so on so
+
+50
+00:09:45,570 --> 00:10:04,560
+ the numbers on i mean the numbers on the slide are made up but that's of course the idea so one token
+
+51
+00:10:04,560 --> 00:10:12,130
+ is picked it's added to the text and the whole thing goes through the model again to predict the next one
+
+52
+00:10:12,130 --> 00:10:21,850
+ so every single token of an answer is one run through the network and that's why you see the answer appear
+
+53
+00:10:21,850 --> 00:10:30,950
+ word by word in in in in chat gpt for example it isn't show i mean it isn't a show the model really
+
+54
+00:10:30,950 --> 00:10:40,140
+ is producing it one token at a time and so if you remember the classifier on neural network when we
+
+55
+00:10:40,140 --> 00:10:50,400
+ talked about neural network with 10 outputs so one per digit this is basically the same but with one output per
+
+56
+00:10:50,400 --> 00:11:02,510
+ token in the vocabulary okay so how does a model get this good well it's three steps here so step one
+
+57
+00:11:02,510 --> 00:11:10,510
+ is pre-training the model reads an enormous amount of text and practices predicting the next token
+
+58
+00:11:11,150 --> 00:11:17,860
+ of course billion of times and every time it's wrong the weights are nudged a little you can call it
+
+59
+00:11:17,860 --> 00:11:27,100
+ so gradient descent exactly like the neural network uh stuff we looked at the other day and this steps
+
+60
+00:11:27,100 --> 00:11:37,910
+ this step takes weeks on thousands of of course uh uh graphic cards and costs a lot of money costs
+
+61
+00:11:37,910 --> 00:11:50,090
+ millions probably and the result uh knows language and a lot of facts but it's not an assistant yet ask it
+
+62
+00:11:50,090 --> 00:11:57,950
+ a question and it might just continue with more questions like a list in a document step two
+
+63
+00:11:57,950 --> 00:12:06,210
+ instruction tuning the model is trained further on many examples of instruction and good and good answers
+
+64
+00:12:06,210 --> 00:12:13,760
+ written of course by people and now it learns to answer follow instructions and act as an assist
+
+65
+00:12:13,760 --> 00:12:21,980
+ okay and step three we have human feedback people compare different answers and say which one is better
+
+66
+00:12:21,980 --> 00:12:28,850
+ the model is trained to give the kind of answer people prefer so more helpful more polite for example
+
+67
+00:12:28,850 --> 00:12:38,520
+ refusing harmful requests and the common name for this is rlhf which basically means reinforcement
+
+68
+00:12:38,520 --> 00:12:50,590
+ learning from human feedback but if you notice here none of these steps teaches the model to check
+
+69
+00:12:50,590 --> 00:13:10,720
+ and it learns to produce produce produce a text that looks like a good answer models are described by their
+
+70
+00:13:10,720 --> 00:13:22,300
+ numbers of parameters which are just the weights of the network the model we use for example is i mean
+
+71
+00:13:22,300 --> 00:13:29,080
+ if you look at llama 3.2 has three billion parameters and it's about two gigabytes on a disk
+
+72
+00:13:30,970 --> 00:13:38,080
+ that can actually run on a normal laptop and there is actually even a smaller one with one billion
+
+73
+00:13:38,080 --> 00:13:48,210
+ version the big cloud models like the one behind for example chat gpt or clod are much bigger and run in
+
+74
+00:13:48,210 --> 00:13:58,040
+ huge data centers and their exact size are often not published but bigger usually means better at reasoning
+
+75
+00:13:58,040 --> 00:14:07,930
+ knowledge and following complicated basically instructions but also slower more memory and more expensive
+
+76
+00:14:07,930 --> 00:14:19,150
+ so our small model will sometimes make silly mistakes that the big models doesn't and that's actually
+
+77
+00:14:19,150 --> 00:14:35,580
+ useful for learning the problems are easier basically to see context window so the context window is the
+
+78
+00:14:35,580 --> 00:14:48,910
+ model's uh working memory uh it's the maximum amount of text and in tokens and of course that model can
+
+79
+00:14:48,910 --> 00:14:59,970
+ look at when it predicts the next token so everything counts uh the instructions your question the whole
+
+80
+00:14:59,970 --> 00:15:12,190
+ conversation so far and any documents maybe you paste in and the answer it's writing modern models have big
+
+81
+00:15:12,190 --> 00:15:24,700
+ windows so llama 3.2 is built for very long texts more than a novel but olama uses a smaller window
+
+82
+00:15:24,700 --> 00:15:37,170
+ by default because a bigger window needs much more memory so what happens when the text is too long well
+
+83
+00:15:37,170 --> 00:15:47,670
+ the oldest part is cut off the model doesn't tell you i mean the mother doesn't tell you it just doesn't see it
+
+84
+00:15:47,670 --> 00:15:56,840
+ anymore and that's why a very long chat sometimes forgets forgets forgets basically what you said
+
+85
+00:15:56,840 --> 00:16:11,590
+ at the start so if i ask you guys a question if you paste in like a 300 page pdf into a small model and
+
+86
+00:16:11,590 --> 00:16:22,450
+ ask about chapter one what might go wrong you can answer your question in the chat if you want so the question
+
+87
+00:16:22,450 --> 00:16:30,900
+ is you paste in 300 page pdf here into a small model and you ask about for example chapter one or chapter
+
+88
+00:16:30,900 --> 00:16:47,940
+ two whatever what might go wrong here kind of just said it already i just want to see if you are with me
+
+89
+00:16:47,940 --> 00:17:15,510
+ yeah yeah so chapter one if you if you ask about for example chapter one chapter one might not might not fit in the window or get cut off so the model answers without having seen it
+
+90
+00:17:15,510 --> 00:17:32,410
+ so it might be guessing so remember the probabilities for the next token temperature controls how the model picks
+
+91
+00:17:32,410 --> 00:17:45,170
+ from them okay so at temperature zero it's almost always picks the most likely token the answer become
+
+92
+00:17:45,170 --> 00:17:58,460
+ predictable ask twice and get nearly the same answer at higher temperature less likely tokens get a bigger chance
+
+93
+00:17:58,460 --> 00:18:06,880
+ bigger chance uh the answer become more varied and maybe a little bit more creative and that's very high
+
+94
+00:18:06,880 --> 00:18:20,140
+ temperature strange or nonsense so shoes by task so extracting data classifying code or for example low temperature
+
+95
+00:18:21,060 --> 00:18:34,220
+ you want the same answer every time ideas for a shop name a story is a higher temperature i'm going to give you a lamp a little bit
+
+96
+00:18:34,540 --> 00:18:39,640
+ later but in the lab you'll ask for a sharp name at the temperature zero and
+
+97
+00:18:40,860 --> 00:18:53,650
+ at 1.5 and see the difference basically so if i ask you guys you build a tool that reads invoices and extracts
+
+98
+00:18:54,610 --> 00:19:06,330
+ the total amount so what temperature is that that is most is low because that's zero you want the most likely
+
+99
+00:19:06,330 --> 00:19:19,270
+ consistent answer not creativity here a model is trained once and then frozen
+
+100
+00:19:21,240 --> 00:19:31,860
+ it knows what was in its training data and nothing after that date and that's called the knowledge cutoff
+
+101
+00:19:32,640 --> 00:19:40,780
+ so for example in llama 3.2 was trained on data that ends in 2023 so it doesn't know about anything that
+
+102
+00:19:40,780 --> 00:19:50,840
+ happen after that new software versions or news or prices or whatever the dangerous part is the model
+
+103
+00:19:50,840 --> 00:20:00,170
+ doesn't always say i don't know uh ask it about recent event and it might give an answer that sounds
+
+104
+00:20:00,170 --> 00:20:12,540
+ right but it's outdated or maybe invented so chat prod products like chat gpt can search the web fill this
+
+105
+00:20:12,540 --> 00:20:20,830
+ gap and that's a separate tool added around the model not the model itself maybe later in the course we'll
+
+106
+00:20:20,830 --> 00:20:37,630
+ do something similar give the model a fresh information in the prompt the model has no memory here's something
+
+107
+00:20:37,630 --> 00:20:45,710
+ that surprises many people the model itself has no memory every time you call it it starts from zero tell
+
+108
+00:20:45,710 --> 00:20:56,150
+ it your name in one call and ask for it in the next and it has no idea so how does for example chat gpt remember
+
+109
+00:20:56,870 --> 00:21:06,470
+ what you said five messages ago well the app sends the whole conversation again every time and the model reads
+
+110
+00:21:07,190 --> 00:21:16,260
+ everything from the start each time and it predicts basically the next answer and that's important for when
+
+111
+00:21:16,260 --> 00:21:26,870
+ you build your own for example chat bot hopefully you might have some time to do that the memory is your
+
+112
+00:21:26,870 --> 00:21:39,530
+ code code job and it means a long conversation gets more with each message because more and more tokens
+
+113
+00:21:39,530 --> 00:21:53,670
+ are sent so local or cloud well there are two ways to use language models in your own code in the cloud you
+
+114
+00:21:53,670 --> 00:22:04,080
+ send your text to a company's api and then you get the answer you get the best models and it's fast but
+
+115
+00:22:04,080 --> 00:22:12,850
+ you pay per token you need an api key and your data leaves your of course computer which matters a lot for
+
+116
+00:22:12,850 --> 00:22:20,380
+ personal or secret data locally you download and open a model and then run run it on your own computer
+
+117
+00:22:20,380 --> 00:22:28,140
+ it's free and and private but the models are smaller and it depends of course well this depends on your
+
+118
+00:22:28,140 --> 00:22:37,420
+ hardware in this course we will actually run locally with ulama it's free for everyone so no keys
+
+119
+00:22:38,810 --> 00:22:48,320
+ nothing leaves basically your laptop and the good news is the code looks almost the same as for the clouds api
+
+120
+00:22:48,320 --> 00:23:01,120
+ hopefully later we can maybe we can maybe see how to switch that so if i ask a question here i want
+
+121
+00:23:01,120 --> 00:23:13,060
+ answers in the chat if a hospital wants to summarize patients records with an llm what do they need to
+
+122
+00:23:13,060 --> 00:23:36,890
+ think about here exactly gdpr because well i would say privacy because patient data is very sensitive and
+
+123
+00:23:36,890 --> 00:23:45,150
+ they will want a local model or cloud provider with strict agreements about where data is stored
+
+124
+00:23:45,150 --> 00:23:57,700
+ and how is used ulama is a free program that downloads and runs open models on your computer
+
+125
+00:23:57,700 --> 00:24:06,120
+ it runs quietly in the background as a small maybe web server on your on your machine so in the terminal
+
+126
+00:24:06,120 --> 00:24:14,790
+ you can type ulama pool downloads and that downloads and sorry ulama pool that downloads a model ulama run
+
+127
+00:24:14,790 --> 00:24:24,540
+ starts a chat right in the terminal and ulama list shows what you have and from python with the ulama
+
+128
+00:24:24,540 --> 00:24:34,690
+ library it's a few lines ulama.chat with a model name and the list of messages so and each message has a role
+
+129
+00:24:34,690 --> 00:24:46,680
+ here we have user and the content the answer is in the response.message.content and that list of messages
+
+130
+00:24:46,680 --> 00:24:59,390
+ with roles is is exactly what some structures all the big apis use so if you learn it here maybe you can
+
+131
+00:24:59,390 --> 00:25:14,100
+ use any of them ulama needs at least windows 10 or newer or mac os 14 or newer i'll send you an install
+
+132
+00:25:14,100 --> 00:25:21,970
+ guide later but it's pretty straightforward to install ulama it's pretty easy by now everything
+
+133
+00:25:21,970 --> 00:25:32,660
+ should be easy for you let's go back for example to our list from start of the day a fair summary here
+
+134
+00:25:32,660 --> 00:25:39,420
+ language models are very good at language writing rewriting summarizing explaining maybe translating
+
+135
+00:25:40,090 --> 00:25:48,360
+ changing the tone and they're good also at code because code is also text with patterns and they are good
+
+136
+00:25:48,360 --> 00:26:02,070
+ at sorting text into categories they are weak at exact facts they weren't sure of maybe at math and counting
+
+137
+00:26:02,070 --> 00:26:10,950
+ and at anything recent and at saying i don't know it should say i don't know and they can give different
+
+138
+00:26:10,950 --> 00:26:21,500
+ answers to the same question so if you look at the right column almost every point comes from what we said
+
+139
+00:26:21,500 --> 00:26:31,620
+ today next token prediction i mean next token prediction tokens the training data cut off the temperature if
+
+140
+00:26:31,620 --> 00:26:38,240
+ you remember that and once you understand how this works the weaknesses aren't mysterious anymore
+
+141
+00:26:38,240 --> 00:26:54,400
+ remember let's do some some up here an llm predicts the next token over and over tokens are the pieces of
+
+142
+00:26:54,400 --> 00:27:05,570
+ words limits limits and costs are counted in the tokens training is pre-training instructions tuning human
+
+143
+00:27:05,570 --> 00:27:15,330
+ feedback context window equals what the model can see the oldest the oldest text is cut off temperature
+
+144
+00:27:15,330 --> 00:27:24,920
+ means low low low equals predictable or high equals creative and no memory and knowledge cut off
+
+145
+00:27:24,920 --> 00:27:41,160
+ well ulama runs models locally if something feel unclear you can always answer me later okay so today's
+
+146
+00:27:41,160 --> 00:27:52,120
+ lab is of course install ulama and download lama 3.2 chat with the model in the terminal call the model from python
+
+147
+00:27:52,120 --> 00:28:11,320
+ python count tokens try temperature test memory and then the cutoff shall we start i think so i'll send you
+
+148
+00:28:11,320 --> 00:28:21,460
+ guys uh exercises as usual and i'll start playing around with this let me see uh do you have any questions
+
+149
+00:28:21,460 --> 00:28:43,290
+ for me no all right yeah which model uh i said i just said lama 3.2 uh i can show you actually actually
+
+150
+00:28:43,290 --> 00:29:02,600
+ actually hold on i can show you official website look into that here it is well you can you can actually
+
+151
+00:29:02,600 --> 00:29:11,150
+ just click download here and yeah it depends on what operating system you have if it's linux or whatever
+
+152
+00:29:12,200 --> 00:29:17,810
+ you can click download manually as well and then it starts to download this but i'm not gonna do that
+
+153
+00:29:17,810 --> 00:29:31,730
+ because i've already done that and we can click at models here and then we can search for 3.2 there it is
+
+154
+00:29:32,290 --> 00:29:43,910
+ and yeah it this depends of course on your computer uh the ram you might have but the the key here is
+
+155
+00:29:43,910 --> 00:29:50,710
+ if it's one billion then you need at least one or two gigabyte of ram if it's through sorry if it's
+
+156
+00:29:50,710 --> 00:29:57,930
+ three then you at least need four gigabyte of ram and so on and so on so you can click on these let
+
+157
+00:29:57,930 --> 00:30:20,610
+ me see this should be i don't know exactly which which one we took you can okay so when you download i
+
+158
+00:30:20,610 --> 00:30:27,150
+ i usually download them from the terminal actually so i install lama like you download it install it
+
+159
+00:30:27,150 --> 00:30:34,990
+ and then you can do this from the terminal so you can i think it's i can't remember exactly uh ulama run
+
+160
+00:30:35,600 --> 00:30:45,450
+ and then you give it the the model name and then also you need to give it if it's 1 billion or 3 billion
+
+161
+00:30:45,450 --> 00:30:51,380
+ or whatever so it knows which one there is other ones of course you can see this this list is pretty big
+
+162
+00:30:51,900 --> 00:31:02,000
+ i mean using one for 70 billion on on a on a laptop computer might not work that good so keep it small
+
+163
+00:31:03,080 --> 00:31:11,720
+ this is just for learning sorry and you can see there is a lot i mean there is a lot but be careful
+
+164
+00:31:11,720 --> 00:31:22,860
+ here i don't download stuff that i don't know so make sure you do some some checking before installing any
+
+165
+00:31:22,860 --> 00:31:31,610
+ any of these so what is these models uh where did they come from and so on and so on uh but llama is
+
+166
+00:31:31,610 --> 00:31:43,740
+ is a safe one so i would uh it has been used a lot and people are using it without any problems
+
+167
+00:31:45,000 --> 00:32:04,990
+ see if i can find some cli references there it is send you this as well so yeah olama launch whatever
+
+168
+00:32:04,990 --> 00:32:14,980
+ launch integration and here you have some overview and stuff like that so basically docs otherwise you can
+
+169
+00:32:14,980 --> 00:32:20,790
+ just ask if you have if you have a chat gpt or something like that you can just ask chat gpt on
+
+170
+00:32:20,790 --> 00:32:26,080
+ how you install this it's pretty straightforward it's pretty easy everyone should be able to do this by
+
+171
+00:32:26,080 --> 00:32:54,500
+ now um any questions any other questions go grab some coffee maybe we'll grab some fresh air take 10
+
+172
+00:32:54,500 --> 00:33:10,040
+ minutes of break upload the lab you're welcome thank you thank you thank you thank you thank you thank you
+

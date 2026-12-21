@@ -1,0 +1,33 @@
+What is the primary function of a language model?;A language model predicts the next word or token in a sequence of text by learning patterns from large amounts of text data.
+
+How does a language model differ from traditional systems in terms of information access?;Unlike traditional systems, it doesn't access databases or external sources for information—it only uses learned patterns.
+
+Why do LLMs work effectively even with unseen questions?;They combine learned language patterns and knowledge to generate responses that sound reasonable, rather than looking up specific answers.
+
+What are the three main steps in training an LLM?;Pre-training, instruction tuning, and reinforcement learning from human feedback (RLHF).
+
+What is tokenization in the context of LLMs?;Tokens are pieces of text that the model processes, which may be whole words, parts of longer words, or punctuation.
+
+Why are tokens important in LLM operations?;Everything in LLMs is counted in tokens, including context window size, processing speed, and cost calculations.
+
+How does a language model predict the next token in a sequence?;It assigns probabilities to all possible tokens, selects one based on these probabilities, and repeats the process until the output is complete.
+
+What role do model parameters play in LLM performance?;They define the number of weights in the neural network—more parameters usually mean better reasoning and knowledge but slower processing and higher costs.
+
+What is meant by "knowledge cutoff" in LLMs?;It refers to the date up to which the model was trained on data, after which it has no knowledge of new events.
+
+What is the context window in an LLM?;It's the maximum amount of text the model can process at once, including instructions, questions, conversation history, and generated answers.
+
+How does temperature affect token selection in LLMs?;Low temperature makes the model choose the most likely tokens (predictable), while high temperature allows for more varied and creative outputs.
+
+What are some key limitations of current LLMs?;LLMs cannot fact-check, are poor at exact facts, struggle with math, cannot say "I don't know," and give inconsistent responses.
+
+Why do LLMs have no memory between interactions?;Each call starts fresh, so conversation history must be sent each time, and the model reads everything from start to predict the next answer.
+
+What are the main differences between using cloud-based and local LLMs?;Cloud models offer better performance but at a cost and with privacy concerns, while local models are private and free but limited in size and hardware-dependent.
+
+How can Python be used to interact with local LLMs like those from Ollama?;By using the `ollama` library to send messages and receive responses via API calls, specifying model name and message roles.
+
+What privacy issues arise when using LLMs for sensitive data?;Sensitive information might leave your environment during cloud processing, requiring compliance with regulations like GDPR and careful provider selection.
+
+What are the core principles of how LLMs operate?;They predict next tokens, work with tokens as fundamental units, go through three training phases, have context window limitations, use temperature controls, and lack built-in memory or knowledge cutoffs.
