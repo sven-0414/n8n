@@ -1,0 +1,21 @@
+What is a token in the context of large language models?;A token is the smallest unit of text that a language model processes, often corresponding to a word or part of a word.
+
+How does temperature affect model predictions?;Temperature controls randomness: 0 means predictable and consistent responses, while higher values like 1.5 introduce more creativity by sampling from a broader distribution.
+
+What makes a good prompt?;A good prompt includes clear instructions, context, specific tasks, formatting guidelines, examples, and constraints to guide the model effectively.
+
+Why is being specific in prompts important?;Specificity reduces ambiguity and leads to more accurate, relevant outputs because vague prompts allow multiple interpretations.
+
+How should factual information be included in prompts?;Factual details should be provided directly in the prompt rather than leaving it up to the model to guess or invent.
+
+What are clear markers in prompts used for?;Clear markers help distinguish between instructions and data, preventing confusion and ensuring correct processing by the model.
+
+Why use step-by-step reasoning in prompts?;It improves accuracy by guiding the model through intermediate steps, reducing errors that come from jumping directly to conclusions.
+
+How can structured outputs be achieved with LLMs?;By using schemas (like Pydantic) to define expected formats and validating responses against those structures.
+
+What is prompt injection and how can it be prevented?;Prompt injection occurs when malicious input overrides model behavior; prevention includes marking data clearly, limiting capabilities, and validating outputs.
+
+What are the five main patterns for prompt templates?;Extract, Classify, Summarize, Transform, and Generate.
+
+What are key principles of effective prompt engineering?;Be specific, provide facts, use clear markers, control format, test iteratively, and validate outputs.
